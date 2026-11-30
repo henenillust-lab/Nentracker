@@ -85,4 +85,43 @@
       ents.forEach((e) => { if (e.isIntersecting) { ctaB.textContent = pick(D.talk.hello_open) || ctaB.textContent; ob.disconnect(); } });
     }, { threshold: 0.4 }).observe(ctaB);
   }
+  /* ── 버전 · 크기 · 받은 횟수 (GitHub 릴리스에서 바로 · 못 받으면 HTML에 적힌 값 그대로 · tools/landing/set_release.py가 릴리스마다 적어 둠) ── */
+  (async () => {
+    const API = "https://api.github.com/repos/henenillust-lab/Nentracker/releases";
+    const KEY = "nt_rel_v1";
+    const put = (k, v) => document.querySelectorAll(`[data-nt="${k}"]`).forEach((el) => { el.textContent = v; });
+    let info = null;
+    try {
+      const c = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      if (c && Date.now() - c.t < 10 * 60 * 1000) info = c;
+    } catch (_) { /* 저장 못 함 = 그냥 받음 */ }
+    if (!info) {
+      try {
+        let dl = 0, ver = "", size = 0;
+        for (let page = 1; page <= 5; page++) {
+          const r = await fetch(`${API}?per_page=100&page=${page}`, { headers: { Accept: "application/vnd.github+json" } });
+          if (!r.ok) throw new Error(r.status);
+          const rels = await r.json();
+          rels.forEach((rel) => {
+            if (rel.draft || rel.prerelease) return;
+            (rel.assets || []).forEach((a) => {
+              if (!/\.exe$/i.test(a.name)) return;
+              dl += a.download_count || 0;
+              if (!ver && a.name === "Nentracker_Setup.exe") { ver = (rel.tag_name || "").replace(/^v/, ""); size = a.size; }
+            });
+          });
+          if (rels.length < 100) break;
+        }
+        info = { t: Date.now(), dl, ver, size };
+        try { sessionStorage.setItem(KEY, JSON.stringify(info)); } catch (_) { /* 괜찮음 */ }
+      } catch (_) { return; }
+    }
+    if (info.ver) put("ver", info.ver);
+    // 새 기능 칸 = data-since 판이 릴리스되면 보임 (그 전엔 숨김 · set_release.py도 같은 규칙으로 HTML의 hidden을 뗌)
+    const num = (v) => v.split(".").map((x) => parseInt(x, 10) || 0);
+    const ge = (a, b) => { const x = num(a), y = num(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return true; };
+    if (info.ver) document.querySelectorAll("[data-since][hidden]").forEach((el) => { if (ge(info.ver, el.dataset.since)) el.hidden = false; });
+    if (info.size) put("size", Math.round(info.size / 1e6) + "MB");
+    if (info.dl) put("dl", info.dl.toLocaleString("ko-KR"));
+  })();
 })();

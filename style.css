@@ -153,6 +153,8 @@ main, .foot { position: relative; z-index: 1; }
 .band-light .scr-count { color: var(--l-muted); }
 @media (hover: none) { .scr-nav { opacity: .85; } }
 .meta { margin-top: 18px; font-size: var(--t-s); color: var(--muted); }
+.dl-stat { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .06); font-size: var(--t-s); color: var(--muted); }
+.dl-stat b { color: var(--ink, #fff); font-weight: 700; }
 .block { padding: 0 var(--pad); margin-top: clamp(120px, 16svh, 200px); }
 .block h2 { font-size: var(--t-l); max-width: 12em; }
 .block > p { margin-top: 24px; max-width: 34em; }
