@@ -352,26 +352,36 @@
   </ul>
 </section>
 
-<!-- ═════ 밝음: 캐릭터 만들기 ═════ -->
-<section class="band band-light" id="maker" aria-labelledby="h-maker">
-  <div class="feat flip">
-    <div class="feat-text">
-      <h2 id="h-maker">내 친구를 도트로 그려요</h2>
-      <p class="lead-p">그림 한 장을 넣으면 도트로 바꿔 주고, 빈 판에 직접 그릴 수도 있어요. 이름과 말투를 정하면 바탕화면과 캠핑장에서 내 친구가 돼요.</p>
-      <div class="sw-btns" role="tablist" aria-label="새 친구 만들기 단계 고르기" data-switch="maker">
-        <button type="button" role="tab" aria-selected="true" data-src="img/l_maker_s1.webp" data-cap="시작: 그림 한 장 · 조각 PNG 여러 장 · 빈 판에 직접 그리기 중에서 골라요.">시작</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_maker_s2.webp" data-cap="그림: 넣은 그림을 도트로 바꾸고 눈 자리만 찍어요.">그림</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_maker_s3.webp" data-cap="이름: 친구 이름을 정해요.">이름</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_maker_s4.webp" data-cap="말투: 기본 친구들처럼 말투를 골라요.">말투</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_maker_s5.webp" data-cap="완성: 다 만든 뒤에도 꾸미기에서 고칠 수 있어요.">완성</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_maker_draw.webp" data-cap="그리기 창: 레이어 · 색상환 · 모션까지 직접 그려요.">그리기 창</button>
-      </div>
-    </div>
-    <figure class="feat-shot screen" data-screen="maker">
-      <img src="img/l_maker_s1.webp" alt="새 친구 만들기 창, 시작 단계" loading="lazy">
-      <figcaption>시작: 그림 한 장 · 조각 PNG 여러 장 · 빈 판에 직접 그리기 중에서 골라요.</figcaption>
-    </figure>
+<!-- ═════ 캐릭터 만들기 (흐름 영상) ═════ -->
+<section class="fs" id="maker" aria-labelledby="h-maker" style="--ar:1.356;--fw:860px">
+  <div class="fs-head">
+    <p class="eyebrow dark">캐릭터 만들기</p>
+    <h2 id="h-maker">내 친구를<br>도트로 그려요</h2>
+    <p class="lead dark">그림 한 장을 넣으면 도트로 바꿔 주고, 빈 판에 직접 그릴 수도 있어요. 이름과 말투를 정하면 바탕화면과 캠핑장에서 내 친구가 돼요.</p>
   </div>
+
+  <figure class="film">
+    <video data-t="img/maker_flow_t.json" width="1200" height="885" muted loop playsinline preload="metadata" poster="img/maker_flow_poster.webp"
+      aria-label="넨트래커 새 친구 만들기 창. 그림 한 장 넣기를 고르고, 도트로 바뀐 그림을 확인하고, 이름을 적고, 말투를 골라 완성 단계까지 가요">
+      <source src="img/maker_flow.webm" type="video/webm">
+      <source src="img/maker_flow.mp4" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="start"><span class="bar"><i></i></span><b>시작</b><span>그림 한 장 · 조각 · 직접 그리기</span></button></li>
+    <li><button type="button" data-at="pic"><span class="bar"><i></i></span><b>도트로</b><span>키와 눈 자리만 맞춰요</span></button></li>
+    <li><button type="button" data-at="name"><span class="bar"><i></i></span><b>이름</b><span>이웃에게도 보이는 이름</span></button></li>
+    <li><button type="button" data-at="tone"><span class="bar"><i></i></span><b>말투</b><span>기본 친구들처럼 골라요</span></button></li>
+    <li><button type="button" data-at="done"><span class="bar"><i></i></span><b>완성</b><span>첫 인사를 미리 들어요</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>그리기 창</b><span>레이어 · 색상환 · 모션까지 직접 그려요.</span></li>
+    <li><b>나중에 고치기</b><span>다 만든 뒤에도 꾸미기에서 고칠 수 있어요.</span></li>
+    <li><b>원본 그대로도</b><span>도트로 바꾸지 않고 내 그림 느낌 그대로 넣을 수도 있어요.</span></li>
+  </ul>
 </section>
 
 <!-- ═════ 밤하늘: 아카이브 (0.9.47 · 옆에 띄우기 0.9.48) ═════ -->
