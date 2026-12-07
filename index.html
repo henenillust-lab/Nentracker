@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="sections.css?v=8ab58800">
-<link rel="stylesheet" href="style.css?v=63008417">
+<link rel="stylesheet" href="style.css?v=b714c6a1">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -91,6 +91,7 @@
     <li><a href="#work"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M12 10.5v3l2 1.2"/></svg></span><b>셀프 출퇴근</b><span>혼자 일해도 출근 도장을 찍어요</span></a></li>
     <li><a href="#board"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="11" height="9" rx="2"/><rect x="9.5" y="10.5" width="11" height="9.5" rx="2"/><path d="M11.5 18l2.5-2.6 2 2 1.4-1.4 2.1 2"/></svg></span><b>레퍼런스 보드</b><span>참고 그림을 띄워 두고 그려요</span></a></li>
     <li><a href="#mini"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><rect x="12" y="12" width="6.5" height="5" rx="1.5"/></svg></span><b>미니 화면</b><span>작게 접어 화면 구석에 두어요</span></a></li>
+    <li><a href="#desk"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20h7M12 16.5V20"/><path d="M10.2 10.2l-.9-2.4 1.9 1.2h1.6l1.9-1.2-.9 2.4v1.3a1.8 1.8 0 0 1-1.8 1.8 1.8 1.8 0 0 1-1.8-1.8z"/></svg></span><b>바탕화면 다마고치</b><span>작업 화면 위에 친구가 살아요</span></a></li>
     <li><a href="#maker"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10l1.5-5 3.5 3h4l3.5-3 1.5 5v4.5a5.5 5.5 0 0 1-5.5 5.5h-3A5.5 5.5 0 0 1 5 14.5z"/><path d="M9.5 13.2v.1M14.5 13.2v.1M11 16.2h2"/></svg></span><b>캐릭터 만들기</b><span>내가 그린 도트 친구가 말해요</span></a></li>
     <li data-since="0.9.48"><a href="#archive"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.3 4.5 4 4.8v13c3.3-.3 6 .2 8 1.7 2-1.5 4.7-2 8-1.7v-13c-3.3-.3-6 .2-8 1.7z"/><path d="M12 6.5v13"/></svg></span><b>아카이브</b><span>캐릭터 · 세계관 설정을 모아요</span></a></li>
     <li><a href="#theme"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.4-1.9-.5-1.2.3-2.4 1.6-2.4H17a3.5 3.5 0 0 0 3.5-3.5c0-5.1-3.8-9.2-8.5-9.2z"/><circle cx="7.8" cy="11" r="1.1"/><circle cx="10.5" cy="7.4" r="1.1"/><circle cx="15" cy="7.9" r="1.1"/></svg></span><b>테마</b><span>밝음 · 어두움 · 여러 색 테마</span></a></li>
@@ -306,7 +307,38 @@
     <p>기본 친구 아홉이 바탕화면과 캠핑장에서 함께해요. 성격도 말투도 저마다 달라요. 눌러서 말을 걸어 보세요.</p>
   </div>
   <ul class="friends" id="friends"></ul>
-  <p class="friends-note">작업하는 동안 바탕화면 창 위에 매달려 말을 걸고, 집중할 땐 조용히 응원해요. 작업하고 할 일을 끝낼수록 친밀도가 오르고 레벨이 올라요.</p>
+  <p class="friends-note">작업하고 할 일을 끝낼수록 친밀도가 오르고 레벨이 올라요.</p>
+</section>
+
+<!-- ═════ 밝음: 바탕화면 다마고치 (흐름 영상) ═════ -->
+<section class="fs" id="desk" aria-labelledby="h-desk" style="--ar:1.688">
+  <div class="fs-head">
+    <p class="eyebrow dark">바탕화면 다마고치</p>
+    <h2 id="h-desk">작업하는 화면 위에<br>친구가 같이 있어요</h2>
+    <p class="lead dark">넨트래커를 켜 두면 친구가 바탕화면에 나와 지내요. 작업 창 위에 올라가 매달리고, 누르거나 쓰다듬으면 반응해요.</p>
+  </div>
+
+  <figure class="film">
+    <video data-t="img/deskpet_flow_t.json" width="1440" height="853" muted loop playsinline preload="metadata" poster="img/deskpet_flow_poster.webp"
+      aria-label="윈도우 바탕화면의 넨트래커 친구. 인사하고, 작업 창 위로 뛰어올라 매달리고, 누르면 놀라고, 쓰다듬으면 좋아해요">
+      <source src="img/deskpet_flow.webm" type="video/webm">
+      <source src="img/deskpet_flow.mp4" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="sit"><span class="bar"><i></i></span><b>바탕화면에 나와요</b><span>앱을 켜 두면 인사해요</span></button></li>
+    <li><button type="button" data-at="hang"><span class="bar"><i></i></span><b>창 위에 매달려요</b><span>작업 창 위로 올라가요</span></button></li>
+    <li><button type="button" data-at="poke"><span class="bar"><i></i></span><b>누르면 반응해요</b><span>콕 누르면 한마디</span></button></li>
+    <li><button type="button" data-at="pet"><span class="bar"><i></i></span><b>쓰다듬기</b><span>문지르면 좋아해요</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>집중할 땐 조용히</b><span>뽀모도로 집중 중에는 말을 줄이고 응원만 해요.</span></li>
+    <li><b>끌어서 옮기기</b><span>친구를 잡아 원하는 자리에 내려놓아요.</span></li>
+    <li><b>내가 그린 친구도</b><span>직접 만든 친구도 바탕화면에 나와요.</span></li>
+  </ul>
 </section>
 
 <!-- ═════ 밝음: 캐릭터 만들기 ═════ -->
