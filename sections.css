@@ -202,9 +202,9 @@ main, .foot { position: relative; z-index: 1; }
 .b-page { position: absolute; inset: 0; display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; }
 .b-page figure { margin: 0; height: 100%; display: grid; place-items: center; padding: 18px 0 44px; min-height: 0; }
 .b-page figure img { max-height: 100%; max-width: 100%; width: auto; border-radius: 4px; }
-.b-page .nav { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--l-ink); font-size: 22px; cursor: pointer; justify-self: center; transition: background-color .15s, transform .12s; }
-.b-page .nav:hover { background: #dfe3ec; }
-.b-page .nav:active { transform: scale(.93); }
+.b-page .b-nav { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--l-ink); font-size: 22px; cursor: pointer; justify-self: center; transition: background-color .15s, transform .12s; }
+.b-page .b-nav:hover { background: #dfe3ec; }
+.b-page .b-nav:active { transform: scale(.93); }
 .b-count { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); background: #151821; color: #fff; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
 .board-hint { color: var(--muted); font-size: var(--t-s); }
 .ghost {

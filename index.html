@@ -240,7 +240,7 @@
 <!-- ═════ 짙은 남회색: 레퍼런스 보드 (체험) ═════ -->
 <section class="band band-slate" id="board" aria-labelledby="h-board">
   <h2 id="h-board">참고 그림을 띄워 두고 그려요</h2>
-  <p class="lead-p sub">레퍼런스 보드에 그림을 끌어 놓고 자유롭게 배치하거나, 웹툰처럼 세로로 이어 보고, 한 쪽씩 넘겨 봐요.</p>
+  <p class="lead-p sub">레퍼런스 보드에 그림을 끌어 놓고 자유롭게 배치하거나, 웹툰처럼 세로로 이어 보고, 만화책처럼 두 쪽씩 펼쳐 봐요.</p>
   <div class="board-wrap">
     <div class="board-top">
       <div class="sw-btns" role="tablist" aria-label="보기 고르기" id="boardModes">
@@ -253,7 +253,7 @@
     <div class="ui-board" data-ui id="boardCanvas" aria-label="레퍼런스 보드 체험">
       <div class="b-free" id="bFree"></div>
       <div class="b-toon" id="bToon" hidden><div class="b-strip" id="bStrip" aria-label="쪽 줄"></div><div class="b-scroll" id="bScroll" tabindex="0" aria-label="웹툰 보기. 위아래로 스크롤해요"></div></div>
-      <div class="b-page" id="bPage" hidden><button type="button" class="nav" id="bPrev" aria-label="앞 쪽">‹</button><figure><img id="bPageImg" src="img/pg_1.webp" alt="1쪽"></figure><button type="button" class="nav" id="bNext" aria-label="다음 쪽">›</button><span class="b-count" id="bCount" aria-live="polite">1 / 6쪽</span></div>
+      <div class="b-page" id="bPage" hidden><button type="button" class="b-nav" id="bPrev" aria-label="앞 쪽">‹</button><figure class="b-spread"><img id="bPageImg" src="img/mg_1.webp" alt="1쪽"><img id="bPageImg2" src="img/mg_2.webp" alt="2쪽"></figure><button type="button" class="b-nav" id="bNext" aria-label="다음 쪽">›</button><span class="b-count" id="bCount" aria-live="polite">1–2 / 6쪽</span></div>
     </div>
     <p class="board-hint" id="boardHint">그림을 끌어 보세요 · 두 번 누르면 크게 · 화살표 키로도 옮겨요</p>
   </div>

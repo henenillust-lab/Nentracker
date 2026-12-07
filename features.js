@@ -234,7 +234,6 @@
   (function board() {
     const free = $("#bFree");
     if (!free) return;
-    const PAGES = [1, 2, 3, 4, 5, 6].map((n) => `img/pg_${n}.webp`);
     const ITEMS = [
       { src: "img/pg_1.webp", alt: "밤 캠핑장 숲 그림", x: 3, y: 6, w: 22, r: -3 },
       { src: "img/f_hennyang.png", alt: "헨냥이 도트", x: 28, y: 10, w: 12, r: 4, px: 1 },
@@ -299,7 +298,10 @@
     });
     // 웹툰 보기: 세로로 이어 보기 + 왼쪽 쪽 줄
     const strip = $("#bStrip"), scroll = $("#bScroll");
-    PAGES.forEach((src, i) => {
+    // 2026-12-08 헤넨 님: 웹툰 = 콘티 느낌 세로 그림 · 페이지 = 두 쪽 펼침 만화 (자유 보기 그림과 따로 · tools/landing/board_pages.py)
+    const TOON = [1, 2, 3, 4].map((n) => `img/toon_${n}.webp`);
+    const MANGA = [1, 2, 3, 4, 5, 6].map((n) => `img/mg_${n}.webp`);
+    TOON.forEach((src, i) => {
       const b = document.createElement("button");
       b.type = "button"; b.innerHTML = `<img src="${src}" alt="">${i + 1}쪽`; b.setAttribute("aria-label", `${i + 1}쪽으로`);
       b.addEventListener("click", () => scroll.children[i].scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }));
@@ -315,17 +317,22 @@
       [...strip.children].forEach((b, i) => b.setAttribute("aria-current", String(i === cur)));
     }, { passive: true });
     strip.children[0].setAttribute("aria-current", "true");
-    // 페이지 보기: 한 쪽씩 넘기기
+    // 페이지 보기: 두 쪽씩 펼쳐 넘기기 (왼쪽 = 홀수 쪽)
     let pg = 0;
-    const pimg = $("#bPageImg"), cnt = $("#bCount");
-    function showPage(i) { pg = (i + PAGES.length) % PAGES.length; pimg.src = PAGES[pg]; pimg.alt = `${pg + 1}쪽`; cnt.textContent = `${pg + 1} / ${PAGES.length}쪽`; }
+    const pimg = $("#bPageImg"), pimg2 = $("#bPageImg2"), cnt = $("#bCount"), NS = MANGA.length / 2;
+    function showPage(i) {
+      pg = (i + NS) % NS;
+      pimg.src = MANGA[pg * 2]; pimg.alt = `${pg * 2 + 1}쪽`;
+      pimg2.src = MANGA[pg * 2 + 1]; pimg2.alt = `${pg * 2 + 2}쪽`;
+      cnt.textContent = `${pg * 2 + 1}–${pg * 2 + 2} / ${MANGA.length}쪽`;
+    }
     $("#bPrev").addEventListener("click", () => showPage(pg - 1));
     $("#bNext").addEventListener("click", () => showPage(pg + 1));
     $("#bPage").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") showPage(pg - 1); if (e.key === "ArrowRight") showPage(pg + 1); });
     showPage(0);
     // 보기 바꾸기
     const views = { free: $("#bFree"), toon: $("#bToon"), page: $("#bPage") };
-    const HINT = { free: "그림을 끌어 보세요 · 두 번 누르면 크게 · 화살표 키로도 옮겨요", toon: "위아래로 스크롤해요 · 왼쪽 쪽 줄을 누르면 그 쪽으로 가요", page: "‹ › 단추나 화살표 키로 한 쪽씩 넘겨요" };
+    const HINT = { free: "그림을 끌어 보세요 · 두 번 누르면 크게 · 화살표 키로도 옮겨요", toon: "위아래로 스크롤해요 · 왼쪽 쪽 줄을 누르면 그 쪽으로 가요", page: "‹ › 단추나 화살표 키로 두 쪽씩 넘겨요" };
     $$("#boardModes button").forEach((b) => b.addEventListener("click", () => {
       $$("#boardModes button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
       Object.entries(views).forEach(([k, el]) => (el.hidden = k !== b.dataset.mode));
