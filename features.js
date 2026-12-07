@@ -190,7 +190,9 @@
     const ALL = ["deadline", "pomo", "todo", "memo"];
     const WG = window.NT_WIDGETS || { w: 210, ov: 1, last: [] };
     let order = ALL.slice();
-    ["0000", "1111"].forEach((b) => { const im = new Image(); im.src = `img/l_strip_${b}.webp`; });  // 바꿀 때 빈 그림 없이
+    const STRIP_ON = ["deadline", "pomo"];  // 2026-12-08 가로형은 둘만 (넷이면 바형만큼 길어짐 · 헤넨 님)
+    let recenter = false;
+    ["0000", "1100", "1111"].forEach((b) => { const im = new Image(); im.src = `img/l_strip_${b}.webp`; });  // 바꿀 때 빈 그림 없이
     const NAME = { deadline: "마감", pomo: "뽀모도로", todo: "할 일", memo: "메모", player: "음악 플레이어" };
     const STRIP = ["deadline", "pomo", "todo", "memo"];
     const CAP = { col: "세로형: 미니 화면 아래에 기능 창이 차례로 붙어요.", strip: "가로형: 기능이 한 줄 띠로 이어져요.", bar: "바형: 작업 표시줄 위에 띠로 붙어 있어요." };
@@ -204,7 +206,7 @@
       st.style.left = x + "px"; st.style.top = y + "px";
     }
     function render() {
-      const on = order;
+      const on = shape === "strip" ? order.filter((k) => STRIP_ON.includes(k)) : order;
       if (addB) {
         addB.setAttribute("aria-pressed", String(on.length > 0));
         addB.querySelector("span").textContent = on.length ? "위젯 떼기" : "위젯 붙이기";
@@ -231,17 +233,23 @@
           const room = desk.clientWidth - (shape === "bar" ? 0 : 24);
           const h = Math.min(nh * scale(), nh * room / nw);
           st.style.setProperty("--h", h.toFixed(1) + "px");
-          requestAnimationFrame(() => place(st.offsetLeft, st.offsetTop));
+          requestAnimationFrame(() => {
+            if (recenter && shape === "strip") {  // 모양 · 위젯을 바꾸면 띠를 가운데 위쪽에 (한쪽 끝에 붙어 잘려 보이던 것)
+              recenter = false;
+              place((desk.clientWidth - st.offsetWidth) / 2, desk.clientHeight * 0.18);
+            } else place(st.offsetLeft, st.offsetTop);
+          });
         };
         if (im.complete) fit(); else im.addEventListener("load", fit, { once: true });
       }
       if (shape === "bar") { st.style.left = ""; st.style.top = ""; }
       requestAnimationFrame(() => place(st.offsetLeft, st.offsetTop));
     }
-    if (addB) addB.addEventListener("click", () => { order = order.length ? [] : ALL.slice(); hideTip(); render(); });
+    if (addB) addB.addEventListener("click", () => { order = order.length ? [] : ALL.slice(); recenter = true; hideTip(); render(); });
     shapes.forEach((b) => b.addEventListener("click", () => {
       const prev = shape;
       shape = b.dataset.shape;
+      recenter = true;
       if (prev === "bar" && shape !== "bar") { st.style.left = "48%"; st.style.top = "30%"; }
       render();
     }));
