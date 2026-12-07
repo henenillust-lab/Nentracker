@@ -227,40 +227,49 @@
   window._sayQ = (o) => { sayQ.push(o); nextSay(); };  // 헨냥이 대사도 같은 줄에 (말풍선 한 번에 하나)
   if (cur) crowdTo(cur);
 
-  /* ── 마감 영상: 보일 때만 재생 · 단계 칩이 영상 시각을 따라감 · 누르면 그 장면으로 ── */
-  const v = $("#dlVideo"), pp = $("#filmPP"), steps = [...document.querySelectorAll("#steps button")];
-  if (v) {
-    let T = { total: 13.08, chap: { new: 0.9, card: 5.97, forecast: 7.91 } };
-    fetch("img/dl_flow_t.json").then((r) => r.json()).then((j) => (T = j)).catch(() => {});
-    const order = ["new", "card", "forecast"];
+  /* ── 흐름 영상 칸(마감 · 뽀모 · 리포트 …): 보일 때만 재생 · 단계 칩이 영상 시각을 따라감 · 누르면 그 장면으로 ──
+     꼴: <figure class="film"><video data-t="img/X_t.json"> + <button class="film-pp"></figure> 다음에 <ol class="steps"> (button data-at = json chap 키) */
+  document.querySelectorAll("figure.film").forEach((fig) => {
+    const v = fig.querySelector("video"), pp = fig.querySelector(".film-pp");
+    let ol = fig.nextElementSibling;
+    while (ol && !ol.classList.contains("steps")) ol = ol.nextElementSibling;
+    const steps = ol ? [...ol.querySelectorAll("button[data-at]")] : [];
+    if (!v) return;
+    const order = steps.map((b) => b.dataset.at);
+    let T = { total: v.duration || 10, chap: {} };
+    if (v.dataset.t) fetch(v.dataset.t).then((r) => r.json()).then((j) => (T = j)).catch(() => {});
     let user = false;  // 사용자가 멈췄으면 다시 보여도 자동 재생 X
     const play = () => { if (!RM && !user) v.play().catch(() => {}); };
-    if (RM) { v.controls = true; pp.hidden = true; }
+    if (RM) { v.controls = true; if (pp) pp.hidden = true; }
     new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : v.pause())), { threshold: 0.35 }).observe(v);
-    const ico = (paused) => (pp.innerHTML = paused
-      ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg>'
-      : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg>');
-    pp.addEventListener("click", () => {
-      if (v.paused) { user = false; v.play(); } else { user = true; v.pause(); }
-    });
-    v.addEventListener("play", () => { ico(false); pp.setAttribute("aria-label", "일시 정지"); });
-    v.addEventListener("pause", () => { ico(true); pp.setAttribute("aria-label", "재생"); });
+    if (pp) {
+      const ico = (paused) => (pp.innerHTML = paused
+        ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg>');
+      pp.addEventListener("click", () => { if (v.paused) { user = false; v.play(); } else { user = true; v.pause(); } });
+      v.addEventListener("play", () => { ico(false); pp.setAttribute("aria-label", "일시 정지"); });
+      v.addEventListener("pause", () => { ico(true); pp.setAttribute("aria-label", "재생"); });
+    }
+    if (!steps.length) return;
+    let raf = 0;
     const tick = () => {
-      const t = v.currentTime, c = T.chap;
-      const starts = order.map((k) => c[k] ?? 0), ends = [starts[1], starts[2], T.total];
+      const t = v.currentTime, c = T.chap || {}, total = T.total || v.duration || 1;
+      const starts = order.map((k, i) => (i === 0 ? 0 : c[k] ?? 0));
       steps.forEach((b, i) => {
-        const on = t >= (i === 0 ? 0 : starts[i]) && t < ends[i];
+        const s0 = starts[i], s1 = i + 1 < starts.length ? starts[i + 1] : total;
+        const on = t >= s0 && t < s1;
         b.classList.toggle("on", on);
-        const f = on ? Math.min(1, (t - (i === 0 ? 0 : starts[i])) / (ends[i] - (i === 0 ? 0 : starts[i]))) : 0;
+        const f = on ? Math.min(1, (t - s0) / Math.max(0.01, s1 - s0)) : 0;
         b.querySelector(".bar i").style.width = (f * 100).toFixed(1) + "%";
       });
-      requestAnimationFrame(tick);
+      raf = v.paused ? 0 : requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    v.addEventListener("play", () => { if (!raf) raf = requestAnimationFrame(tick); });
+    v.addEventListener("seeked", () => { if (!raf) tick(); });
     steps.forEach((b) => b.addEventListener("click", () => {
-      v.currentTime = T.chap[b.dataset.at] ?? 0; user = false; play();
+      v.currentTime = (T.chap || {})[b.dataset.at] ?? 0; user = false; play();
     }));
-  }
+  });
   /* ── 들어올 때: 칸마다 제목 → 글 → 그림 차례로 ── */
   const io = new IntersectionObserver((ents) => {
     ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -303,7 +312,7 @@
       fig.classList.add("m-off");
     });
     const mc = document.querySelector(".mini-desk-fig figcaption");
-    if (mc) mc.textContent = "실제 앱 그림으로 만든 체험이에요. 미니 화면을 끌어 옮겨 봐요.";
+    if (mc) mc.textContent = "미니 화면을 끌어 옮겨 봐요.";
     document.querySelectorAll("#mini .feat-list li").forEach((li) => { li.innerHTML = li.innerHTML.replace("오른쪽 미니 화면", "아래 미니 화면"); });
   }
 

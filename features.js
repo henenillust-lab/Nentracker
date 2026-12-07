@@ -93,7 +93,7 @@
       setTimeout(() => {
         img.src = b.dataset.src;
         img.alt = b.dataset.cap || b.textContent;
-        if (cap) cap.textContent = b.dataset.cap + (name === "pomo" ? " · 실제 화면을 빨리 감았어요" : "");
+        if (cap) cap.textContent = b.dataset.cap;
         img.classList.toggle("mini", !!b.dataset.mini);
         img.classList.toggle("wide", /strip/.test(b.dataset.src));
         img.classList.remove("fade");
