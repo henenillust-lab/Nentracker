@@ -223,28 +223,35 @@
   </ul>
 </section>
 
-<!-- ═════ 밝음: 셀프 출퇴근 ═════ -->
-<section class="band band-light" id="work" aria-labelledby="h-work">
-  <div class="feat">
-    <div class="feat-text">
-      <h2 id="h-work">혼자 일해도 출근 · 퇴근</h2>
-      <p class="lead-p">프리랜서와 1인 작업자를 위한 셀프 출퇴근이에요. 정한 시각에 출근을 묻고, 쉬는 시간 · 야근 · 휴가까지 근태 기록부에 도장으로 남겨요.</p>
-      <div class="sw-btns" role="tablist" aria-label="출퇴근 화면 고르기" data-switch="work">
-        <button type="button" role="tab" aria-selected="true" data-src="img/l_work_loop.webp" data-cap="출근 전 → 출근 → 근무 중 → 쉬는 중 → 다시 시작 → 퇴근. 홈 맨 위 카드 하나로 하루가 흘러가요.">출근 → 퇴근</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_work.webp" data-cap="관리 페이지. 휴가 쓰기, 근태 기록부, 이번 주 근무 시간을 봐요.">관리 페이지</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_work_book.webp" data-cap="근태 기록부. 출근한 날마다 도장이 찍히고 야근 시간이 남아요.">근태 기록부</button>
-      </div>
-      <ul class="feat-list">
-        <li><b>출근 의식</b>오늘 할 일 셋 · 어제 적은 첫 할 일 · 가까운 마감을 보여 주고 시작해요.</li>
-        <li><b>쉬자 제안</b>휴일 근무가 쌓이면 쉬는 날을 골라 보자고 먼저 말해요.</li>
-        <li><b>근무 광고판</b>캐릭터 머리 위 작은 판과 이웃 목록에 ‘근무 중’이 떠요.</li>
-      </ul>
-    </div>
-    <figure class="feat-shot screen" data-screen="work">
-      <img src="img/l_work_loop.webp" alt="셀프 출퇴근 카드가 출근 전에서 퇴근 뒤까지 바뀌는 반복 화면" loading="lazy">
-      <figcaption>출근 전 → 출근 → 근무 중 → 쉬는 중 → 다시 시작 → 퇴근. 홈 맨 위 카드 하나로 하루가 흘러가요.</figcaption>
-    </figure>
+<!-- ═════ 셀프 출퇴근 (흐름 영상) ═════ -->
+<section class="fs" id="work" aria-labelledby="h-work" style="--ar:1;--fw:680px">
+  <div class="fs-head">
+    <p class="eyebrow dark">셀프 출퇴근</p>
+    <h2 id="h-work">혼자 일해도<br>출근 · 퇴근</h2>
+    <p class="lead dark">프리랜서와 1인 작업자를 위한 출퇴근 기록이에요. 홈 맨 위 카드에서 출근하고 쉬고 퇴근하면, 근태 기록부에 그날 도장이 찍혀요.</p>
   </div>
+
+  <figure class="film">
+    <video data-t="img/work_flow_t.json" width="1100" height="1100" muted loop playsinline preload="metadata" poster="img/work_flow_poster.webp"
+      aria-label="넨트래커 홈의 출퇴근 카드. 출근을 누르면 근무 시간이 흐르고, 쉬기와 다시 시작, 퇴근을 누른 뒤 근태 기록부에 도장이 찍혀요">
+      <source src="img/work_flow.webm" type="video/webm">
+      <source src="img/work_flow.mp4" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="in"><span class="bar"><i></i></span><b>출근</b><span>정한 시각에 출근을 물어요</span></button></li>
+    <li><button type="button" data-at="rest"><span class="bar"><i></i></span><b>쉬기</b><span>쉬는 시간은 근무에서 빼요</span></button></li>
+    <li><button type="button" data-at="out"><span class="bar"><i></i></span><b>퇴근</b><span>퇴근까지 남은 시간이 보여요</span></button></li>
+    <li><button type="button" data-at="book"><span class="bar"><i></i></span><b>근태 기록부</b><span>출근한 날마다 도장</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>휴가 · 야근도</b><span>휴가 날을 정하고, 정한 시간보다 더 일한 건 따로 모아요.</span></li>
+    <li><b>쉬자 제안</b><span>쉬는 날 근무가 쌓이면 쉬는 날을 골라 보자고 먼저 말해요.</span></li>
+    <li><b>근무 중 표시</b><span>캐릭터 머리 위와 이웃 목록에 ‘근무 중’이 떠요.</span></li>
+  </ul>
 </section>
 
 <!-- ═════ 짙은 남회색: 레퍼런스 보드 (체험) ═════ -->
