@@ -415,16 +415,35 @@
   </ul>
 </section>
 
-<!-- ═════ 짙은 남회색: 테마 ═════ -->
-<section class="band band-slate" id="theme" aria-labelledby="h-theme">
-  <p class="eyebrow">테마</p>
-  <h2 id="h-theme">앱 색을 테마로 바꿔요</h2>
-  <p class="lead-p sub">밝음 · 어두움에 여러 색 테마를 입혀요. 테마마다 알림 소리와 축하 효과도 같이 바뀌고, 친구와 레벨을 올리면 그 친구의 전용 테마가 열려요.</p>
-  <div class="sw-btns" role="radiogroup" aria-label="테마 고르기" id="themePick"></div>
-  <figure class="screen theme-shot" data-screen="theme">
-    <img id="themeImg" src="img/theme_basic_light.webp" width="960" height="800" loading="lazy" alt="베이직 밝음 테마의 넨트래커 홈 화면">
-    <figcaption id="themeCap">베이직 · 깔끔하고 단정한 기본 디자인</figcaption>
+<!-- ═════ 테마 (흐름 영상) ═════ -->
+<section class="fs" id="theme" aria-labelledby="h-theme" style="--ar:1.2;--fw:820px">
+  <div class="fs-head">
+    <p class="eyebrow dark">테마</p>
+    <h2 id="h-theme">앱 색을<br>테마로 바꿔요</h2>
+    <p class="lead dark">설정의 ‘화면 · 테마’에서 테마를 누르면 앱 전체 색이 바로 바뀌어요. 밝음 · 어두움도 따로 골라요.</p>
+  </div>
+
+  <figure class="film">
+    <video data-t="img/theme_flow_t.json" width="1200" height="1000" muted loop playsinline preload="metadata" poster="img/theme_flow_poster.webp"
+      aria-label="넨트래커 설정의 화면 · 테마. 프리셋 고르기에서 게임, 홀리데이 테마를 차례로 누르고, 밝기를 다크로 바꾼 뒤 홈으로 돌아가요">
+      <source src="img/theme_flow.webm" type="video/webm">
+      <source src="img/theme_flow.mp4" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
   </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="open"><span class="bar"><i></i></span><b>설정 열기</b><span>화면 · 테마</span></button></li>
+    <li><button type="button" data-at="pick"><span class="bar"><i></i></span><b>테마 고르기</b><span>누르면 바로 바뀌어요</span></button></li>
+    <li><button type="button" data-at="dark"><span class="bar"><i></i></span><b>밝기</b><span>자동 · 라이트 · 다크</span></button></li>
+    <li><button type="button" data-at="home"><span class="bar"><i></i></span><b>홈에서 확인</b><span>모든 화면에 같이</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>소리 · 효과도 같이</b><span>테마마다 알림 소리와 축하 효과도 바뀌어요.</span></li>
+    <li><b>친구 전용 테마</b><span>친구를 Lv.12까지 키우면 그 친구의 테마가 열려요.</span></li>
+    <li><b>내 테마 저장</b><span>메인 색 · 글꼴을 바꾼 지금 모습을 내 테마로 남겨요.</span></li>
+  </ul>
 </section>
 
 <!-- ═════ 밤하늘: 이웃 ═════ -->
