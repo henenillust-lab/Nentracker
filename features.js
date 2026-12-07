@@ -183,19 +183,14 @@
   (function miniStack() {
     // 2026-12-08 세 모양 (세로형 = 미니 아래 기능 창 · 가로형 = 한 줄 띠(실제 앱 띠 그림 · 칸 조합마다) · 바형 = 작업 표시줄 위 띠)
     //   기능 캡슐 = 바탕화면 안 왼쪽 위 켜고 끄기(여러 개) · 플레이어는 세로형에서만 · 첫 도달 = 미니 화면 강조 + '끌어서 옮겨 보세요'
-    const desk = $("#miniDesk"), st = $("#miniStack"), btns = $$("#miniParts button"), shapes = $$("#miniShapes button");
-    const cap = $("#miniCap"), tip = $("#miniTip");
-    if (!desk || !st || !btns.length) return;
-    // 2026-12-08 '위젯 붙이기' 단추 하나 → 펼친 목록에서 여러 개 켜고 끄기 (헤넨 님)
-    const addB = $("#miniAdd"), menu = $("#miniParts"), nEl = $("#miniN");
-    const openMenu = (v) => { if (!addB || !menu) return; menu.hidden = !v; addB.setAttribute("aria-expanded", String(v)); };
-    if (addB) {
-      addB.addEventListener("click", (e) => { e.stopPropagation(); openMenu(menu.hidden); hideTip(); });
-      document.addEventListener("pointerdown", (e) => { if (!menu.hidden && !e.target.closest("#miniCaps")) openMenu(false); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { openMenu(false); addB.focus(); } });
-    }
+    const desk = $("#miniDesk"), st = $("#miniStack"), shapes = $$("#miniShapes button");
+    const cap = $("#miniCap"), tip = $("#miniTip"), addB = $("#miniAdd");
+    if (!desk || !st) return;
+    // 2026-12-08 '위젯 붙이기' 단추 하나 = 누르면 위젯 넷 모두 붙이기 · 다시 누르면 모두 떼기 (헤넨 님 '체크박스 말고')
+    const ALL = ["deadline", "pomo", "todo", "memo"];
     const WG = window.NT_WIDGETS || { w: 210, ov: 1, last: [] };
-    const order = btns.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.part);
+    let order = ALL.slice();
+    ["0000", "1111"].forEach((b) => { const im = new Image(); im.src = `img/l_strip_${b}.webp`; });  // 바꿀 때 빈 그림 없이
     const NAME = { deadline: "마감", pomo: "뽀모도로", todo: "할 일", memo: "메모", player: "음악 플레이어" };
     const STRIP = ["deadline", "pomo", "todo", "memo"];
     const CAP = { col: "세로형: 미니 화면 아래에 기능 창이 차례로 붙어요.", strip: "가로형: 기능이 한 줄 띠로 이어져요.", bar: "바형: 작업 표시줄 위에 띠로 붙어 있어요." };
@@ -210,12 +205,10 @@
     }
     function render() {
       const on = order;
-      btns.forEach((b) => {
-        b.setAttribute("aria-pressed", String(on.includes(b.dataset.part)));
-        b.disabled = shape !== "col" && b.dataset.part === "player";
-        b.title = b.disabled ? "플레이어는 세로형에서 붙어요" : "";
-      });
-      if (nEl) { nEl.textContent = on.length; nEl.hidden = !on.length; }
+      if (addB) {
+        addB.setAttribute("aria-pressed", String(on.length > 0));
+        addB.querySelector("span").textContent = on.length ? "위젯 떼기" : "위젯 붙이기";
+      }
       shapes.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.shape === shape)));
       if (cap) cap.textContent = CAP[shape];
       st.classList.toggle("strip", shape === "strip");
@@ -231,6 +224,7 @@
       } else {
         const bits = STRIP.map((k) => (on.includes(k) ? 1 : 0)).join("");
         const names = STRIP.filter((k) => on.includes(k)).map((k) => NAME[k]);
+        had.clear();  // 띠 그림은 통째로 바뀜 → 튀어 들어오는 효과 X (깨져 보임)
         const im = add(`img/l_strip_${bits}.webp`, "strip" + bits, "가로 띠 미니 화면" + (names.length ? ": " + names.join(" · ") : ""));
         const fit = () => {
           const nw = (im.naturalWidth || 2088) / 2, nh = (im.naturalHeight || 82) / 2;  // 2배 촬영 → 화면 px
@@ -244,17 +238,10 @@
       if (shape === "bar") { st.style.left = ""; st.style.top = ""; }
       requestAnimationFrame(() => place(st.offsetLeft, st.offsetTop));
     }
-    btns.forEach((b) => b.addEventListener("click", () => {
-      const k = b.dataset.part, i = order.indexOf(k);
-      if (i >= 0) order.splice(i, 1);
-      else if (k === "player") order.splice(0, order.length, k);
-      else { const p = order.indexOf("player"); if (p >= 0) order.splice(p, 1); order.push(k); }
-      render();
-    }));
+    if (addB) addB.addEventListener("click", () => { order = order.length ? [] : ALL.slice(); hideTip(); render(); });
     shapes.forEach((b) => b.addEventListener("click", () => {
       const prev = shape;
       shape = b.dataset.shape;
-      if (shape !== "col") { const p = order.indexOf("player"); if (p >= 0) order.splice(p, 1); }
       if (prev === "bar" && shape !== "bar") { st.style.left = "48%"; st.style.top = "30%"; }
       render();
     }));

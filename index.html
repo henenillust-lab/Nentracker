@@ -15,7 +15,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="sections.css?v=ad8d61d8">
+<link rel="stylesheet" href="sections.css?v=fb866b42">
 <link rel="stylesheet" href="style.css?v=35be0f5e">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -301,14 +301,7 @@
     <div class="mini-desk" id="miniDesk">
       <img class="desk-app desk-bg" src="img/desk_bg.webp" width="1600" height="1000" alt="그림 작업 창을 열어 둔 윈도우 바탕화면" loading="lazy">
       <div class="mini-caps" id="miniCaps">
-        <button type="button" class="mini-add" id="miniAdd" aria-expanded="false" aria-controls="miniParts">위젯 붙이기 <span class="n" id="miniN">2</span><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="mini-menu" id="miniParts" role="group" aria-label="미니 화면에 붙일 위젯 (여러 개 켜기)" hidden>
-          <button type="button" aria-pressed="true" data-part="deadline">마감</button>
-          <button type="button" aria-pressed="true" data-part="pomo">뽀모도로</button>
-          <button type="button" aria-pressed="false" data-part="todo">할 일</button>
-          <button type="button" aria-pressed="false" data-part="memo">메모</button>
-          <button type="button" aria-pressed="false" data-part="player">음악 플레이어</button>
-        </div>
+        <button type="button" class="mini-add" id="miniAdd" aria-pressed="true" title="마감 · 뽀모도로 · 할 일 · 메모를 한꺼번에 붙이고 떼요"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>위젯 떼기</span></button>
       </div>
       <div class="mini-stack" id="miniStack" tabindex="0" role="group" aria-label="미니 화면 묶음. 끌거나 화살표 키로 옮겨요"></div>
       <p class="mini-tip" id="miniTip" aria-hidden="true">끌어서 옮겨 보세요</p>
@@ -351,7 +344,8 @@
   <ul class="feat-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 28px">
     <li><b>돌리고 뒤집기</b>크기와 방향을 마음대로 바꿔요.</li>
     <li><b>웹툰 · 페이지 보기</b>세로로 이어 보거나 두 쪽씩 펼쳐 봐요.</li>
-    <li><b>원고 보드</b>클립 스튜디오 원고를 저장할 때마다 보드에 반영돼요.</li>
+    <li><b>.clip · .psd · .cmc 열기</b>클립 스튜디오 · 포토샵 파일을 끌어 놓으면 열려요. 원본을 저장하면 보드도 바뀌어요.</li>
+    <li><b>밸류 보기 · 스포이드</b>명암만 보거나, 색을 뽑아 팔레트로 모아요.</li>
     <li><b>투명하게 겹치기</b>자료만 작업 창 위에 띄워 둬요.</li>
   </ul>
 </section>
@@ -366,7 +360,7 @@
 
   <figure class="film">
     <video data-t="img/archive_flow_t.json" width="1440" height="927" muted loop playsinline preload="metadata" poster="img/archive_flow_poster.webp"
-      aria-label="넨트래커 아카이브 창. 캐릭터 목록에서 헨냥이를 열고, 관계도와 그림함을 차례로 봐요">
+      aria-label="넨트래커 아카이브 창. 캐릭터 목록에서 헨냥이를 열고, 관계도와 소장함을 차례로 봐요">
       <source src="img/archive_flow.webm" type="video/webm">
       <source src="img/archive_flow.mp4" type="video/mp4">
     </video>
@@ -377,7 +371,7 @@
     <li><button type="button" data-at="list"><span class="bar"><i></i></span><b>목록</b><span>캐릭터 · 장소 · 물건 · 용어</span></button></li>
     <li><button type="button" data-at="page"><span class="bar"><i></i></span><b>캐릭터 쪽</b><span>외형 그림 · 팔레트 · 설정 글</span></button></li>
     <li><button type="button" data-at="map"><span class="bar"><i></i></span><b>관계도</b><span>서로 부르는 이름을 선에</span></button></li>
-    <li><button type="button" data-at="gallery"><span class="bar"><i></i></span><b>그림함</b><span>받은 그림을 그린 사람과 함께</span></button></li>
+    <li><button type="button" data-at="gallery"><span class="bar"><i></i></span><b>소장함</b><span>받은 그림을 그린 사람과 함께</span></button></li>
   </ol>
 
   <ul class="facts">
@@ -601,7 +595,7 @@
 <script src="data.js?v=3d6ff3eb"></script>
 <script src="report_marks.js?v=b41c2ec2"></script>
 <script src="widgets.js?v=ad004795"></script>
-<script src="features.js?v=01f931ec"></script>
+<script src="features.js?v=0435eb59"></script>
 <script src="page.js?v=47a626bb"></script>
 </body>
 </html>
