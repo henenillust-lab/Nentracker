@@ -447,26 +447,35 @@
 </section>
 
 <!-- ═════ 밤하늘: 이웃 ═════ -->
-<section class="band band-night" id="multi" aria-labelledby="h-multi">
-  <div class="neighbors">
-    <figure class="shot tall">
-      <video src="img/visit.mp4" poster="img/visit_poster.webp" width="640" height="964" muted loop playsinline autoplay preload="metadata"
-        aria-label="이웃 토마토 님의 캠핑장에 놀러 간 화면을 실제로 찍은 영상. 모닥불 곁에서 말풍선으로 인사하고 장작을 보태요"></video>
-      <figcaption>토마토 님의 캠핑장에 놀러 온 모습</figcaption>
-    </figure>
-    <div class="multi-text">
-      <h2 id="h-multi">이웃 캠핑장에 놀러 가요</h2>
-      <p>구글로 로그인하면 이웃을 만들 수 있어요. 각자 작업하다가 같은 모닥불 곁에 모여요.</p>
-      <ul class="runs">
-        <li><b>놀러 가기</b>이웃 캠핑장에 내 친구를 데리고 가서 손을 흔들고 장작을 보태요.</li>
-        <li><b>말풍선 채팅</b>친구 머리 위로 짧게 말을 주고받아요.</li>
-        <li><b>같이 듣기</b>DJ를 맡은 이웃의 음악 앱 소리를 같이 들어요.</li>
-        <li><b>음성 대화</b>필요할 때만 마이크를 켜서 이야기해요.</li>
-        <li><b>단체 뽀모도로</b>같은 타이머로 함께 집중하고 함께 쉬어요.</li>
-      </ul>
-      <p class="quiet">순위도 비교도 없어요. 곁에 누가 있다는 것만으로 충분하게요.</p>
-    </div>
+<section class="fs night" id="multi" aria-labelledby="h-multi" style="--ar:0.665;--fw:440px">
+  <div class="fs-head">
+    <p class="eyebrow dark">이웃</p>
+    <h2 id="h-multi">이웃 캠핑장에<br>놀러 가요</h2>
+    <p class="lead dark">구글로 로그인하면 이웃을 만들 수 있어요. 각자 작업하다가 내 친구를 데리고 이웃 캠핑장에 놀러 가서, 같은 모닥불 곁에 모여요.</p>
   </div>
+
+  <figure class="film">
+    <video data-t="img/visit_flow_t.json" width="640" height="963" muted loop playsinline preload="metadata" poster="img/visit_flow_poster.webp"
+      aria-label="넨트래커 이웃 놀러 가기 화면. 누나곰을 데리고 이웃의 캠핑장에 들어가 말을 걸고, 장작을 보태고, 손을 흔들어 인사해요">
+      <source src="img/visit_flow.webm" type="video/webm">
+      <source src="img/visit_flow.mp4" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="go"><span class="bar"><i></i></span><b>놀러 가기</b><span>내 친구를 데리고 들어가요</span></button></li>
+    <li><button type="button" data-at="talk"><span class="bar"><i></i></span><b>말풍선 채팅</b><span>머리 위로 짧게 주고받아요</span></button></li>
+    <li><button type="button" data-at="wood"><span class="bar"><i></i></span><b>장작 보태기</b><span>이웃의 모닥불이 커져요</span></button></li>
+    <li><button type="button" data-at="wave"><span class="bar"><i></i></span><b>인사</b><span>손 흔들기 · 이모션</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>단체 뽀모도로</b><span>같은 타이머로 함께 집중하고 함께 쉬어요.</span></li>
+    <li><b>같이 듣기</b><span>DJ를 맡은 이웃의 음악 앱 소리를 같이 들어요.</span></li>
+    <li><b>음성 대화</b><span>필요할 때만 마이크를 켜서 이야기해요.</span></li>
+  </ul>
+  <p class="flow-note">순위도 비교도 없어요. 곁에 누가 있다는 것만으로 충분하게요.</p>
 </section>
 
 <!-- ═════ 밝음: 만든 사람 ═════ -->
