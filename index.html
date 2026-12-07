@@ -384,29 +384,35 @@
   </ul>
 </section>
 
-<!-- ═════ 밤하늘: 아카이브 (0.9.47 · 옆에 띄우기 0.9.48) ═════ -->
-<section class="band band-night" id="archive" aria-labelledby="h-archive" data-since="0.9.48">
-  <div class="feat">
-    <div class="feat-text">
-      <h2 id="h-archive">캐릭터와 세계관을 한곳에 정리해요</h2>
-      <p class="lead-p">아카이브는 내 캐릭터 · 세계관 설정집이에요. 외형 그림 · 팔레트 · 설정 글을 한 쪽에 모으고, 관계도로 사이를 이어요.</p>
-      <div class="sw-btns" role="tablist" aria-label="아카이브 화면 고르기" data-switch="archive">
-        <button type="button" role="tab" aria-selected="true" data-src="img/l_arc_list.webp" data-cap="목록: 세계관마다 캐릭터 · 장소 · 단체 · 물건 · 용어를 나눠 담고, 태그로 골라 봐요.">목록</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_arc_page.webp" data-cap="캐릭터 쪽: 외형 그림 · 팔레트 · 글박스. 글에 이름을 쓰면 그 항목으로 이어져요.">캐릭터 쪽</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_arc_map.webp" data-cap="관계도: 얼굴을 끌어 놓고, 선마다 서로 부르는 이름을 달아요.">관계도</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_arc_gallery.webp" data-cap="그림함: 커미션 · 선물 받은 그림 · 내 그림을 그린 사람과 함께 모아 둬요.">그림함</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_arc_side.webp" data-cap="옆에 띄우기: 설정 카드를 작업 창 옆에 띄워 두고 보면서 그려요.">옆에 띄우기</button>
-      </div>
-      <ul class="feat-list">
-        <li>글박스마다 공개 · 나만 보기를 따로 정해요.</li>
-        <li>쓰는 동안 사본을 저절로 남기고, 예전 판과 비교해 되살려요.</li>
-      </ul>
-    </div>
-    <figure class="feat-shot screen" data-screen="archive">
-      <img src="img/l_arc_list.webp" width="1600" height="1031" alt="아카이브 목록 화면. 넨 캠핑장 세계관의 캐릭터 카드" loading="lazy">
-      <figcaption>목록: 세계관마다 캐릭터 · 장소 · 단체 · 물건 · 용어를 나눠 담고, 태그로 골라 봐요.</figcaption>
-    </figure>
+<!-- ═════ 밤하늘: 아카이브 (흐름 영상 · 0.9.47 · 옆에 띄우기 0.9.48) ═════ -->
+<section class="fs night" id="archive" aria-labelledby="h-archive" data-since="0.9.48" style="--ar:1.553">
+  <div class="fs-head">
+    <p class="eyebrow dark">아카이브</p>
+    <h2 id="h-archive">캐릭터와 세계관을<br>한곳에 정리해요</h2>
+    <p class="lead dark">내 캐릭터 · 세계관 설정집이에요. 외형 그림 · 팔레트 · 설정 글을 한 쪽에 모으고, 관계도로 사이를 이어요.</p>
   </div>
+
+  <figure class="film">
+    <video data-t="img/archive_flow_t.json" width="1440" height="927" muted loop playsinline preload="metadata" poster="img/archive_flow_poster.webp"
+      aria-label="넨트래커 아카이브 창. 캐릭터 목록에서 헨냥이를 열고, 관계도와 그림함을 차례로 봐요">
+      <source src="img/archive_flow.webm" type="video/webm">
+      <source src="img/archive_flow.mp4" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="list"><span class="bar"><i></i></span><b>목록</b><span>캐릭터 · 장소 · 물건 · 용어</span></button></li>
+    <li><button type="button" data-at="page"><span class="bar"><i></i></span><b>캐릭터 쪽</b><span>외형 그림 · 팔레트 · 설정 글</span></button></li>
+    <li><button type="button" data-at="map"><span class="bar"><i></i></span><b>관계도</b><span>서로 부르는 이름을 선에</span></button></li>
+    <li><button type="button" data-at="gallery"><span class="bar"><i></i></span><b>그림함</b><span>받은 그림을 그린 사람과 함께</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>옆에 띄우기</b><span>설정 카드를 작업 창 옆에 띄워 두고 보면서 그려요.</span></li>
+    <li><b>나만 보기</b><span>설정 글마다 공개 · 나만 보기를 따로 정해요.</span></li>
+    <li><b>저절로 사본</b><span>쓰는 동안 사본을 남기고, 예전 판과 비교해 되살려요.</span></li>
+  </ul>
 </section>
 
 <!-- ═════ 짙은 남회색: 테마 ═════ -->
