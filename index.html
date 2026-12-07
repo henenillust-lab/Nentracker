@@ -164,31 +164,35 @@
 </section>
 
 
-<!-- ═════ 짙은 남회색: 리포트 ═════ -->
-<section class="band band-slate" id="report" aria-labelledby="h-report">
-  <div class="feat flip">
-    <div class="feat-text">
-      <h2 id="h-report">리포트가 먼저 알아채요</h2>
-      <p class="lead-p">한 달 기록을 관찰 일지처럼 다섯 장으로 보여 줘요. 잘했다 못했다 판정하지 않고, 다음에 해 볼 한 걸음만 권해요.</p>
-      <div class="sw-btns" role="tablist" aria-label="리포트에서 바로 가기" id="rpJump">
-        <button type="button" role="tab" aria-selected="true" data-mark="0">한눈에</button>
-        <button type="button" role="tab" aria-selected="false" data-mark="1">얼마나</button>
-        <button type="button" role="tab" aria-selected="false" data-mark="2">어떻게</button>
-        <button type="button" role="tab" aria-selected="false" data-mark="3">언제, 어떤 날</button>
-        <button type="button" role="tab" aria-selected="false" data-mark="4">무엇이 끊었나</button>
-        <button type="button" role="tab" aria-selected="false" data-mark="5">다음 한 걸음</button>
-        <button type="button" role="tab" aria-selected="false" data-mark="6">그래프</button>
-      </div>
-      <ul class="feat-list">
-        <li>카드마다 ‘자세히’를 누르면 근거가 되는 숫자가 그 자리에서 펼쳐져요.</li>
-        <li>오늘 · 어제 · 주간 · 월간 · 연간으로 기간을 바꿔 봐요.</li>
-      </ul>
-    </div>
-    <figure class="feat-shot screen" data-screen="report-scroll">
-      <div class="app-win"><div class="app-scroll" id="rpScroll" tabindex="0" aria-label="리포트 미리 보기. 스크롤해서 전체를 봐요"><img id="rpFull" src="img/l_report_full.webp" alt="시험 데이터로 만든 넨트래커 월간 리포트 전체 화면" loading="lazy"></div></div>
-      <figcaption>창 안을 스크롤해 보세요.</figcaption>
-    </figure>
+<!-- ═════ 리포트 (흐름 영상) ═════ -->
+<section class="fs" id="report" aria-labelledby="h-report" style="--ar:1.2;--fw:820px">
+  <div class="fs-head">
+    <p class="eyebrow dark">리포트</p>
+    <h2 id="h-report">한 달 기록을<br>관찰 카드 다섯 장으로</h2>
+    <p class="lead dark">기록 탭에서 리포트를 누르면 집중한 시간, 잘 되는 시간대, 흐름을 끊은 것을 카드로 정리해 줘요. 잘했다 못했다 판정하지 않고, 다음에 해 볼 한 걸음만 권해요.</p>
   </div>
+
+  <figure class="film">
+    <video data-t="img/report_flow_t.json" width="1200" height="1000" muted loop playsinline preload="metadata" poster="img/report_flow_poster.webp"
+      aria-label="넨트래커 리포트 화면. 기록 탭에서 리포트를 열고, 월간으로 바꾸고, 관찰 카드의 자세히를 펼치고, 다음 한 걸음 카드까지 내려가요">
+      <source src="img/report_flow.webm" type="video/webm">
+      <source src="img/report_flow.mp4" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="open"><span class="bar"><i></i></span><b>리포트 열기</b><span>오늘 · 주간 · 월간 · 연간</span></button></li>
+    <li><button type="button" data-at="cards"><span class="bar"><i></i></span><b>관찰 카드</b><span>얼마나 · 어떻게 · 언제</span></button></li>
+    <li><button type="button" data-at="detail"><span class="bar"><i></i></span><b>자세히</b><span>근거가 되는 숫자를 펼쳐요</span></button></li>
+    <li><button type="button" data-at="next"><span class="bar"><i></i></span><b>다음 한 걸음</b><span>해 볼 만한 것 하나</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>판정하지 않아요</b><span>점수나 등급 없이 있는 그대로만 보여 줘요.</span></li>
+    <li><b>캐릭터 한 줄</b><span>내 친구가 이번 달을 말투대로 한 줄로 정리해요.</span></li>
+    <li><b>이미지로 저장</b><span>리포트를 그림 한 장으로 저장해요.</span></li>
+  </ul>
 </section>
 
 <!-- ═════ 밤하늘: 오늘의 캠핑 영수증 (앱이 만든 실제 영수증 그림 셋 · ui_qt/fx/receipt.py) ═════ -->
