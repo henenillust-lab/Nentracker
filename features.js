@@ -378,6 +378,7 @@
       const b = document.createElement("button");
       b.type = "button"; b.setAttribute("role", "radio");
       b.textContent = t.name + (mode === "dark" ? " · 어두움" : " · 밝음");
+      b.dataset.src = src; b.dataset.cap = `${t.name}${mode === "dark" ? " 어두움" : ""} · ${t.desc}`;  // 모바일 세로 늘어놓기(page.js)가 씀
       b.setAttribute("aria-selected", String(i === 0));
       b.setAttribute("aria-checked", String(i === 0));
       b.addEventListener("click", () => {

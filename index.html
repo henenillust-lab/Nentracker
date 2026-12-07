@@ -11,10 +11,11 @@
 <meta property="og:image" content="https://henenillust-lab.github.io/Nentracker/img/og.png">
 <meta property="og:url" content="https://henenillust-lab.github.io/Nentracker/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e1116">
+<meta name="theme-color" content="#0b0f1a">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="sections.css">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -22,59 +23,62 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <canvas class="stars" id="stars" aria-hidden="true"></canvas>
 
+<!-- 위 줄: 얇고 단색 (흐림 · 유리 X) -->
+<header class="nav">
+  <a class="nav-mark" href="#top" aria-label="넨트래커 처음으로"><img src="img/logo.png" alt="" width="26" height="26"><span>넨트래커</span><sup>BETA</sup></a>
+  <nav class="nav-links" aria-label="페이지 안">
+    <a href="#features">기능</a>
+    <a href="#deadline">마감</a>
+    <a href="#faq">자주 묻는 것</a>
+  </nav>
+  <a class="nav-dl" href="https://github.com/henenillust-lab/Nentracker/releases/latest/download/Nentracker_Setup.exe">받기</a>
+</header>
+
 <main id="main">
-<!-- ═════ 밤하늘: 첫 칸 (오른쪽 캠핑장이 늘 보이고, 읽을수록 모닥불이 자람) ═════ -->
-<div class="split">
-  <div class="read">
-    <section class="sheet" id="top" aria-labelledby="h-top">
-      <nav class="sheet-nav" aria-label="페이지 안">
-        <a href="#features">기능</a>
-        <a class="mark" href="#top" aria-label="넨트래커 처음으로"><img src="img/logo.png" alt="" width="40" height="40"><span>넨트래커</span><sup>BETA</sup></a>
-        <a href="#faq">자주 묻는 것</a>
-      </nav>
-      <div class="sheet-body">
-        <h1 id="h-top">작업한 만큼 모닥불이 자라요</h1>
-        <p class="lead">넨트래커는 켜 두기만 하면 작업 시간을 저절로 기록하는 윈도우용 무료 앱이에요. 기록이 쌓일수록 캠핑장 모닥불이 커지고, 다마고치 친구가 곁에서 응원해요.</p>
-        <a class="btn btn-dl" href="https://github.com/henenillust-lab/Nentracker/releases/latest/download/Nentracker_Setup.exe"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span>무료로 받기 · <span data-nt="size">192MB</span></span></a>
-        <p class="meta">윈도우 10 · 11 (64비트) · BETA <span data-nt="ver">0.9.50</span></p>
-        <p class="dl-stat"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span>누적 다운로드 <b data-nt="dl">185</b>회</span></p>
-      </div>
-    </section>
+<!-- ═════ 첫 칸: 화면 가득 밤 캠핑장 · 내려 볼수록 모닥불이 1 → 8단계로 자람 (앱 코드 불꽃) ═════ -->
+<section class="hero" id="top" aria-labelledby="h-top">
+  <div class="stage">
+    <canvas class="hstars" id="heroStars" aria-hidden="true"></canvas>
 
-    <section class="block" id="record" aria-labelledby="h-record">
-      <h2 id="h-record">켜 두기만 하면 쌓여요</h2>
-      <p>어떤 프로그램과 사이트에서 얼마나 작업했는지 카테고리별로 저절로 모여요. 창 제목은 저장하지 않고, 로그인하지 않으면 기록은 내 컴퓨터에만 있어요.</p>
-      <figure class="shot">
-        <img src="img/l_home.webp" width="960" height="800" loading="lazy" alt="넨트래커 홈 화면(밝음 테마). 총 사용 시간, 기록 중 CLIPStudioPaint, 작업 · 브라우저 · 업무 문서 · 메신저 카테고리">
-        <figcaption>홈 화면. 오늘 쓴 시간이 카테고리별로 모여요.</figcaption>
-      </figure>
-    </section>
-
-    <section class="block" id="campfire" aria-labelledby="h-campfire">
-      <h2 id="h-campfire">작업할수록 친구가 자라요</h2>
-      <p>작업한 시간만큼 모닥불이 커지고, 다마고치 친구의 레벨이 오르고, 캠핑장을 꾸밀 별조각이 모여요. 오른쪽 모닥불도 여기까지 읽어 내려온 만큼 자랐어요.</p>
-      <a class="btn camp-go" href="https://github.com/henenillust-lab/Nentracker/releases/latest/download/Nentracker_Setup.exe">나도 불 피우기 · 무료</a>
-    </section>
-  </div>
-
-  <aside class="camp" aria-label="내 캠핑장. 내려 읽을수록 모닥불이 자라요">
-    <div class="scene">
-      <div class="scene-in">
-        <img class="scene-bg" src="img/camp_night.webp" width="1376" height="768" alt="달이 뜬 밤 숲속 캠핑장">
+    <div class="world" id="world">
+      <div class="scene" id="scene">
+        <img class="scene-bg" src="img/camp_night.webp" width="1376" height="768" alt="밤 숲속 캠핑장. 가운데에 모닥불이 있어요">
         <img class="fire" id="fireA" src="img/fire1.webp" alt="" aria-hidden="true">
         <img class="fire" id="fireB" src="img/fire1.webp" alt="" aria-hidden="true" hidden>
-        <button class="nyang" id="nyang" type="button" aria-label="헨냥이 쓰다듬기">
-          <img src="img/hennyang.png" width="47" height="59" alt="">
-        </button>
+        <div class="crowd" id="crowd" aria-hidden="true"></div>
+        <button class="nyang" id="nyang" type="button" aria-label="헨냥이 쓰다듬기"><img src="img/hennyang.png" width="47" height="59" alt=""></button>
         <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
       </div>
     </div>
-    <div class="camp-bar">
-      <span id="fireName">모닥불 Lv.1 · 작은 불씨</span>
-      <span>작업한 시간만큼 자라요</span>
+
+    <div class="copy">
+      <div class="slide on" data-slide="0">
+        <p class="eyebrow">윈도우용 무료 시간 기록 앱</p>
+        <h1 id="h-top">작업한 만큼<br>모닥불이 자라요</h1>
+        <p class="lead">켜 두기만 하면 작업 시간이 저절로 쌓이고,<br class="br-w"> 쌓인 시간만큼 캠핑장 불이 커져요.</p>
+        <div class="hero-cta">
+          <a class="btn-dl" href="https://github.com/henenillust-lab/Nentracker/releases/latest/download/Nentracker_Setup.exe"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span>무료로 받기</span></a>
+          <a class="btn-link" href="#deadline">무엇을 할 수 있나요 <span aria-hidden="true">›</span></a>
+        </div>
+        <p class="meta">윈도우 10 · 11 (64비트) · BETA <span data-nt="ver">0.9.50</span> · <span data-nt="size">192MB</span> · <span class="nw">누적 다운로드 <b data-nt="dl">208</b>회</span></p>
+      </div>
+      <div class="slide" data-slide="1" aria-hidden="true">
+        <p class="big">켜 두기만 하면<br>시간이 쌓여요</p>
+        <p class="lead">어떤 프로그램에서 얼마나 작업했는지 카테고리별로 저절로 모여요. 창 제목은 저장하지 않아요.</p>
+      </div>
+      <div class="slide" data-slide="2" aria-hidden="true">
+        <p class="big">쌓인 만큼<br>불이 커지고</p>
+        <p class="lead">작업한 시간이 모닥불을 키우고, 다마고치 친구는 곁에서 응원해요. 보상은 모두 실제 작업 시간에서만 나와요.</p>
+      </div>
     </div>
-  </aside>
-</div>
+
+    <div class="hud" aria-hidden="true">
+      <span class="hud-name" id="fireName">모닥불 Lv.1 · 작은 불씨</span>
+      <span class="hud-dots" id="fireDots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="hint" id="hint">↓ 내려 보면 자라요</span>
+    </div>
+  </div>
+</section>
 
 <!-- ═════ 짙은 남회색: 40초 영상 (홍보 트레일러 최종본 · 누르면 재생) ═════ -->
 <section class="band band-slate" id="video" aria-labelledby="h-video">
@@ -137,31 +141,36 @@
   <p class="flow-note">간식 같은 보상은 15분에 한 번 받아요. 이웃과 단체 뽀모도로를 끝까지 하면 친밀도가 2 더 올라요.</p>
 </section>
 
-<!-- ═════ 밝음: 마감 ═════ -->
-<section class="band band-light" id="deadline" aria-labelledby="h-deadline">
-  <div class="feat">
-    <div class="feat-text">
-      <h2 id="h-deadline">마감까지 하루 몫을 나눠요</h2>
-      <p class="lead-p">마감일과 남은 분량을 넣으면 쉬는 날을 빼고 하루 몫을 나눠요. 하루 밀려도 남은 날에 조용히 다시 나눠요.</p>
-      <div class="sw-btns" role="tablist" aria-label="마감 화면 고르기" data-switch="deadline">
-        <button type="button" role="tab" aria-selected="true" data-src="img/l_sched.webp" data-cap="기본. 마감 카드에 D-day · 진행 · 공정 · 오늘 몫이 한눈에 보여요.">기본</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_dl_new.webp" data-cap="마감 등록 창. 이름 · 분량 · 기간 · 공정을 적고, 세부 설정에서 중요도 · 자체 마감 · 쉬는 요일 · 시간으로 셀 프로그램까지 정해요. ‘마법사로 날짜 계산’으로 기간도 잡아 줘요.">마감 등록 창</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_dl_projects.webp" data-cap="프로젝트별 구분. 마감을 프로젝트 판으로 묶어 색으로 나눠 봐요. 판마다 다음 마감까지 남은 날이 보여요.">프로젝트별 구분</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_dl_plus.webp" data-cap="오늘 몫. 한 컷 끝낼 때마다 ＋를 눌러요. 오늘 몫이 차오르고 남은 날 계산이 바로 바뀌어요.">오늘 몫</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_dl_forecast.webp" data-cap="마감 예측. 실제 작업 속도로 끝나는 날을 다시 재서 ‘지금 속도면 12월 2일에 끝나요’처럼 알려 줘요. 공정 막대에 올리면 계획보다 며칠 이른지도 보여요.">마감 예측</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_dl_done.webp" data-cap="마감 리포트. 다 끝내면 결산 창에서 공정별 · 날마다 든 시간을 분석해 보여 줘요.">마감 리포트</button>
-      </div>
-      <ul class="feat-list">
-        <li>홈 맨 위 띠에 오늘 할 몫이 늘 떠 있어요.</li>
-        <li>셀프 출퇴근의 휴가 날은 마감 계산에서 빠져요.</li>
-      </ul>
-    </div>
-    <figure class="feat-shot screen" data-screen="deadline">
-      <img src="img/l_sched.webp" width="960" height="800" alt="넨트래커 일정 탭의 마감 카드" loading="lazy">
-      <figcaption>마감 카드. 웹툰 12화 D-9, 오늘 몫은 채색 4컷이고 ‘계획대로예요’가 떠요.</figcaption>
-    </figure>
+<!-- ═════ 마감: 밝음 · 실제 앱 흐름 영상 (등록 → 오늘 몫 → 예측) ═════ -->
+<section class="dl" id="deadline" aria-labelledby="h-deadline">
+  <div class="dl-head">
+    <p class="eyebrow dark">마감 보드</p>
+    <h2 id="h-deadline">마감까지,<br>하루 몫으로 나눠요</h2>
+    <p class="lead dark">마감일과 분량만 적으면 쉬는 날을 빼고 하루 몫을 나눠요. 하루 밀려도 남은 날에 조용히 다시 나눠요.</p>
   </div>
+
+  <figure class="film" id="film">
+    <video id="dlVideo" width="1440" height="1200" muted loop playsinline preload="metadata" poster="img/dl_flow_poster.webp"
+      aria-label="실제 넨트래커 화면. 새 마감을 만들고, 오늘 몫에 ＋를 두 번 누르고, 공정 막대에 올려 끝나는 날을 확인해요">
+      <source src="img/dl_flow.webm" type="video/webm">
+      <source src="img/dl_flow.mp4" type="video/mp4">
+    </video>
+    <button class="film-pp" id="filmPP" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" id="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="new"><span class="bar"><i></i></span><b>새 마감 등록</b><span>이름 · 분량 · 기간만 적어요</span></button></li>
+    <li><button type="button" data-at="card"><span class="bar"><i></i></span><b>오늘 몫 채우기</b><span>한 컷 끝낼 때마다 ＋</span></button></li>
+    <li><button type="button" data-at="forecast"><span class="bar"><i></i></span><b>끝나는 날 예측</b><span>실제 속도로 다시 재요</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>쉬는 날은 빼고</b><span>셀프 출퇴근의 휴가 날도 계산에서 빠져요.</span></li>
+    <li><b>홈 맨 위에 늘</b><span>오늘 할 몫이 홈 첫 줄에 떠 있어요.</span></li>
+    <li><b>프로젝트로 묶기</b><span>외주 · 연재 · 굿즈처럼 판으로 나눠 봐요.</span></li>
+  </ul>
 </section>
+
 
 <!-- ═════ 짙은 남회색: 리포트 ═════ -->
 <section class="band band-slate" id="report" aria-labelledby="h-report">
@@ -449,9 +458,9 @@
 </footer>
 
 <script src="data.js"></script>
-<script src="main.js"></script>
 <script src="report_marks.js"></script>
 <script src="widgets.js"></script>
 <script src="features.js"></script>
+<script src="page.js"></script>
 </body>
 </html>
