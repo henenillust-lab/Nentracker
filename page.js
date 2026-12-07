@@ -147,11 +147,12 @@
     el.style.width = (w / SW * 100) + "%";
     el.style.height = (h / (SW * 768 / 1376) * 100) + "%";
     el.style.top = `calc(${y}% - ${(h / 768 * 100).toFixed(3)}%)`;
-    let say = null;
-    if (line) { say = document.createElement("p"); say.className = "say"; say.textContent = line; el.appendChild(say); }
-    el.style.zIndex = Math.round(y * 10);
+    const z = Math.round(y * 10);
+    el.style.zIndex = z;
     crowdEl && crowdEl.appendChild(el);
-    return { lv, kind, id, x, from, el, i, a, say, state: "out", f: 0, t: 0 };
+    const o = { lv, kind, id, x, from, el, i, a, say: null, line0: line, z, state: "out", f: 0, t: 0 };
+    el.addEventListener("click", () => o.state !== "out" && poke(o));
+    return o;
   });
   const frame = (o, set) => {
     if (!o.a) return;
@@ -172,8 +173,29 @@
     const o = sayQ.shift();
     if (o.fn) { saying = 1; o.fn(); setTimeout(() => { saying = 0; setTimeout(nextSay, 400); }, 3000); return; }
     if (o.state !== "in") return nextSay();
-    saying = 1; o.say.classList.add("on"); clampSay(o.say);
-    setTimeout(() => { o.say.classList.remove("on"); saying = 0; setTimeout(nextSay, 400); }, 3000);
+    saying = 1; showSay(o, o.line0, 3000);
+    setTimeout(() => { saying = 0; setTimeout(nextSay, 400); }, 3000);
+  };
+  // 2026-12-08 말하는 친구는 맨 앞으로 (뒤에 선 친구 말풍선이 앞줄 친구에 가리던 것) · 누르면 그 친구 대사
+  const FR = {};
+  (D.friends || []).forEach((f) => (FR[f.id] = f));
+  const showSay = (o, line, ms) => {
+    if (!o.say) { o.say = document.createElement("p"); o.say.className = "say"; o.el.appendChild(o.say); }
+    o.say.textContent = line;
+    o.say.style.setProperty("--dx", "0px");
+    o.el.style.zIndex = 3000; o.say.classList.add("on"); clampSay(o.say);
+    clearTimeout(o.sayT);
+    o.sayT = setTimeout(() => { o.say.classList.remove("on"); o.el.style.zIndex = o.z; }, ms);
+  };
+  const poke = (o) => {
+    o.el.classList.remove("poke"); void o.el.offsetWidth; o.el.classList.add("poke");
+    if (o.kind === "fr") {
+      const f = FR[o.id], ls = f ? (f.lines || []).concat(f.intro || []) : [];
+      let line = pick(ls);
+      if (ls.length > 1) while (line === o.lastLine) line = pick(ls);
+      o.lastLine = line;
+      if (line) showSay(o, line, 2600);
+    }
   };
   const arrive = (o) => {
     o.state = "walk"; o.f = 0;
@@ -191,13 +213,14 @@
       o.state = "in"; o.f = 0;
       o.el.classList.remove("walk"); o.el.classList.add("land");
       o.el.classList.toggle("flip", o.x > 50);  // 불(가운데)을 봄
-      if (o.say) { sayQ.push(o); nextSay(); }
+      if (o.line0) { sayQ.push(o); nextSay(); }
     }, 1750);
   };
   const leave = (o) => {
     clearTimeout(o.t); o.state = "out";
     o.el.classList.remove("in", "walk", "land");
     if (o.say) o.say.classList.remove("on");
+    clearTimeout(o.sayT); o.el.style.zIndex = o.z;
   };
   const crowdTo = (lv) => {
     who.forEach((o, k) => {
@@ -221,6 +244,47 @@
       requestAnimationFrame(anim);
     };
     requestAnimationFrame(anim);
+  }
+
+  /* ── 모닥불 누르기 (앱 0.9.39.3과 같게): 불이 넓고 밝게 화르륵 솟았다가 1.5초쯤 가라앉음 + 불똥 · 불빛 · 연타 = 불똥만 더 ── */
+  const fireHit = (e) => {
+    const r = front.getBoundingClientRect();
+    const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    return fx > 0.34 && fx < 0.66 && fy > 0.25 && fy < 0.92;
+  };
+  let flareT = 0;
+  const sparks = (n) => {
+    const r = front.getBoundingClientRect(), sr = scene.getBoundingClientRect();
+    const z = sr.width / scene.offsetWidth || 1;
+    const cx = (r.left + r.width / 2 - sr.left) / z, cy = (r.top + r.height * 0.62 - sr.top) / z;
+    for (let k = 0; k < n; k++) {
+      const s = document.createElement("i");
+      s.className = "spark";
+      const ang = -Math.PI / 2 + (Math.random() - 0.5) * 1.5, d = 40 + Math.random() * 90;
+      s.style.left = (cx + (Math.random() - 0.5) * 30) + "px"; s.style.top = cy + "px";
+      s.style.setProperty("--tx", (Math.cos(ang) * d).toFixed(1) + "px");
+      s.style.setProperty("--ty", (Math.sin(ang) * d - 20).toFixed(1) + "px");
+      s.style.animationDuration = (0.7 + Math.random() * 0.6).toFixed(2) + "s";
+      if (Math.random() < 0.35) s.classList.add("y");
+      scene.appendChild(s);
+      s.addEventListener("animationend", () => s.remove(), { once: true });
+    }
+  };
+  if (scene) {
+    const glow = document.createElement("div");
+    glow.className = "fire-glow";
+    scene.insertBefore(glow, $("#crowd"));
+    scene.addEventListener("mousemove", (e) => { scene.style.cursor = e.target.closest(".who, .nyang") ? "" : fireHit(e) ? "pointer" : ""; });
+    scene.addEventListener("click", (e) => {
+      if (e.target.closest(".who, .nyang") || !fireHit(e)) return;
+      const again = performance.now() - flareT < 1500;  // 연타 = 불똥만 더
+      sparks(again ? 6 : 12);
+      if (again || RM) return;
+      flareT = performance.now();
+      [front, glow].forEach((el) => { el.classList.remove("flare"); void el.offsetWidth; el.classList.add("flare"); });
+    });
+    [fa, fb].forEach((el) => el.addEventListener("animationend", () => el.classList.remove("flare")));
+    glow.addEventListener("animationend", () => glow.classList.remove("flare"));
   }
 
   window._crowdTo = crowdTo;

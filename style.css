@@ -84,6 +84,20 @@ a { color: inherit; }
   padding: 8px 13px; border-radius: 13px; opacity: 0; transition: opacity .25s var(--ease), transform .25s var(--ease); white-space: normal;
 }
 .who .say.on { opacity: 1; transform: translate(calc(-50% + var(--dx, 0px)), 0) scale(1); }
+/* 2026-12-08 친구 · 동물 누르기 = 콩 뛰기 (친구는 대사) */
+.who.in { pointer-events: auto; cursor: pointer; }
+.who.poke > i { animation: hop .45s var(--ease) !important; }
+.who.flip.poke > i { animation-name: hopf !important; }
+/* 2026-12-08 모닥불 누르기 (앱과 같게): 화르륵 솟음 · 불빛 · 불똥 */
+.fire.flare { animation: flare 1.5s var(--ease); transform-origin: 50% 78%; }
+@keyframes flare { 0% { transform: none; filter: none; } 14% { transform: scale(1.16, 1.3); filter: brightness(1.35) saturate(1.15); } 100% { transform: none; filter: none; } }
+.fire-glow { position: absolute; left: 50%; top: 66%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255,176,84,.55), rgba(255,140,60,.18) 55%, transparent); z-index: 1; }
+.fire-glow.flare { animation: fglow 1.5s var(--ease); }
+@keyframes fglow { 0% { opacity: 0; } 14% { opacity: 1; } 100% { opacity: 0; } }
+.spark { position: absolute; width: 4px; height: 4px; background: #ffb347; pointer-events: none; z-index: 4; animation: spark 1s ease-out forwards; }
+.spark.y { background: #ffe9a3; width: 3px; height: 3px; }
+@keyframes spark { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)); opacity: 0; } }
 .scene-bg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 .fire { position: absolute; left: 31.1047%; top: 32.2917%; width: 37.7907%; height: auto; image-rendering: pixelated; pointer-events: none; transition: opacity .7s var(--ease); }
 .nyang { position: absolute; left: calc(40.7% - var(--nw) / 2); top: calc(88.02% - var(--nw) * 2.249); width: var(--nw); padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; }

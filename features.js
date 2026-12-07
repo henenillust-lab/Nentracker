@@ -181,30 +181,67 @@
 
   /* ═════ 2-3. 미니 화면 끌기 · 창 조립 (실제 앱 그림 낱장 · 폭 · 겹침 = widgets.js, build.py가 촬영본에서) ═════ */
   (function miniStack() {
-    const desk = $("#miniDesk"), st = $("#miniStack"), btns = $$("#miniParts button");
+    // 2026-12-08 세 모양 (세로형 = 미니 아래 기능 창 · 가로형 = 한 줄 띠(실제 앱 띠 그림 · 칸 조합마다) · 바형 = 작업 표시줄 위 띠)
+    //   기능 캡슐 = 바탕화면 안 왼쪽 위 켜고 끄기(여러 개) · 플레이어는 세로형에서만 · 첫 도달 = 미니 화면 강조 + '끌어서 옮겨 보세요'
+    const desk = $("#miniDesk"), st = $("#miniStack"), btns = $$("#miniParts button"), shapes = $$("#miniShapes button");
+    const cap = $("#miniCap"), tip = $("#miniTip");
     if (!desk || !st || !btns.length) return;
+    // 2026-12-08 '위젯 붙이기' 단추 하나 → 펼친 목록에서 여러 개 켜고 끄기 (헤넨 님)
+    const addB = $("#miniAdd"), menu = $("#miniParts"), nEl = $("#miniN");
+    const openMenu = (v) => { if (!addB || !menu) return; menu.hidden = !v; addB.setAttribute("aria-expanded", String(v)); };
+    if (addB) {
+      addB.addEventListener("click", (e) => { e.stopPropagation(); openMenu(menu.hidden); hideTip(); });
+      document.addEventListener("pointerdown", (e) => { if (!menu.hidden && !e.target.closest("#miniCaps")) openMenu(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { openMenu(false); addB.focus(); } });
+    }
     const WG = window.NT_WIDGETS || { w: 210, ov: 1, last: [] };
-    // 붙은 차례 = 누른 차례 (앱처럼 새로 붙인 창이 맨 아래) · 음악 플레이어는 다른 창과 같이 붙지 않음 (앱: 늘 미니 바로 아래 하나)
     const order = btns.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.part);
     const NAME = { deadline: "마감", pomo: "뽀모도로", todo: "할 일", memo: "메모", player: "음악 플레이어" };
+    const STRIP = ["deadline", "pomo", "todo", "memo"];
+    const CAP = { col: "세로형: 미니 화면 아래에 기능 창이 차례로 붙어요.", strip: "가로형: 기능이 한 줄 띠로 이어져요.", bar: "바형: 작업 표시줄 위에 띠로 붙어 있어요." };
+    let shape = "col";
     const scale = () => (desk.clientWidth < 420 ? 0.95 : 1.15);
     function place(x, y) {
+      if (shape === "bar") return;
       const maxX = desk.clientWidth - st.offsetWidth, maxY = desk.clientHeight - st.offsetHeight;
       x = clamp(x, 0, Math.max(0, maxX)); y = clamp(y, 0, Math.max(0, maxY));
-      // 가장자리 가까이 가면 착 붙음 (앱처럼)
       if (x < 14) x = 0; if (maxX - x < 14) x = maxX; if (y < 14) y = 0; if (maxY - y < 14) y = maxY;
       st.style.left = x + "px"; st.style.top = y + "px";
     }
     function render() {
       const on = order;
-      btns.forEach((b) => b.setAttribute("aria-pressed", String(on.includes(b.dataset.part))));
+      btns.forEach((b) => {
+        b.setAttribute("aria-pressed", String(on.includes(b.dataset.part)));
+        b.disabled = shape !== "col" && b.dataset.part === "player";
+        b.title = b.disabled ? "플레이어는 세로형에서 붙어요" : "";
+      });
+      if (nEl) { nEl.textContent = on.length; nEl.hidden = !on.length; }
+      shapes.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.shape === shape)));
+      if (cap) cap.textContent = CAP[shape];
+      st.classList.toggle("strip", shape === "strip");
+      st.classList.toggle("bar", shape === "bar");
       const had = new Set([...st.children].map((i) => i.dataset.k));
-      st.style.setProperty("--w", Math.round(WG.w * scale()) + "px");
-      st.style.setProperty("--ov", -(WG.ov / 2 * scale()).toFixed(2) + "px");  // 겹침은 2배 촬영 px → 화면 px
       st.textContent = "";
-      const add = (src, k, alt) => { const im = new Image(); im.src = src; im.alt = alt; im.dataset.k = k; im.draggable = false; if (had.size && !had.has(k)) im.classList.add("in"); st.appendChild(im); };
-      add(on.length ? "img/w_mini_top.webp" : "img/w_mini_only.webp", "mini", "미니 화면");
-      on.forEach((k, i) => add(`img/w_dock_${k}${i === on.length - 1 && (WG.last || []).includes(k) ? "_last" : ""}.webp`, k, NAME[k] + " 창"));
+      const add = (src, k, alt) => { const im = new Image(); im.src = src; im.alt = alt; im.dataset.k = k; im.draggable = false; if (had.size && !had.has(k)) im.classList.add("in"); st.appendChild(im); return im; };
+      if (shape === "col") {
+        st.style.setProperty("--w", Math.round(WG.w * scale()) + "px");
+        st.style.setProperty("--ov", -(WG.ov / 2 * scale()).toFixed(2) + "px");
+        add(on.length ? "img/w_mini_top.webp" : "img/w_mini_only.webp", "mini", "미니 화면");
+        on.forEach((k, i) => add(`img/w_dock_${k}${i === on.length - 1 && (WG.last || []).includes(k) ? "_last" : ""}.webp`, k, NAME[k] + " 창"));
+      } else {
+        const bits = STRIP.map((k) => (on.includes(k) ? 1 : 0)).join("");
+        const names = STRIP.filter((k) => on.includes(k)).map((k) => NAME[k]);
+        const im = add(`img/l_strip_${bits}.webp`, "strip" + bits, "가로 띠 미니 화면" + (names.length ? ": " + names.join(" · ") : ""));
+        const fit = () => {
+          const nw = (im.naturalWidth || 2088) / 2, nh = (im.naturalHeight || 82) / 2;  // 2배 촬영 → 화면 px
+          const room = desk.clientWidth - (shape === "bar" ? 0 : 24);
+          const h = Math.min(nh * scale(), nh * room / nw);
+          st.style.setProperty("--h", h.toFixed(1) + "px");
+          requestAnimationFrame(() => place(st.offsetLeft, st.offsetTop));
+        };
+        if (im.complete) fit(); else im.addEventListener("load", fit, { once: true });
+      }
+      if (shape === "bar") { st.style.left = ""; st.style.top = ""; }
       requestAnimationFrame(() => place(st.offsetLeft, st.offsetTop));
     }
     btns.forEach((b) => b.addEventListener("click", () => {
@@ -214,8 +251,15 @@
       else { const p = order.indexOf("player"); if (p >= 0) order.splice(p, 1); order.push(k); }
       render();
     }));
+    shapes.forEach((b) => b.addEventListener("click", () => {
+      const prev = shape;
+      shape = b.dataset.shape;
+      if (shape !== "col") { const p = order.indexOf("player"); if (p >= 0) order.splice(p, 1); }
+      if (prev === "bar" && shape !== "bar") { st.style.left = "48%"; st.style.top = "30%"; }
+      render();
+    }));
     let sx = 0, sy = 0, ox = 0, oy = 0, moving = false;
-    st.addEventListener("pointerdown", (e) => { moving = true; st.setPointerCapture(e.pointerId); st.classList.add("drag"); sx = e.clientX; sy = e.clientY; ox = st.offsetLeft; oy = st.offsetTop; });
+    st.addEventListener("pointerdown", (e) => { if (shape === "bar") return; moving = true; st.setPointerCapture(e.pointerId); st.classList.add("drag"); sx = e.clientX; sy = e.clientY; ox = st.offsetLeft; oy = st.offsetTop; hideTip(); });
     st.addEventListener("pointermove", (e) => { if (moving) place(ox + e.clientX - sx, oy + e.clientY - sy); });
     const end = () => { moving = false; st.classList.remove("drag"); };
     st.addEventListener("pointerup", end); st.addEventListener("pointercancel", end);
@@ -223,6 +267,25 @@
       const k = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key];
       if (k) { e.preventDefault(); place(st.offsetLeft + k[0], st.offsetTop + k[1]); }
     });
+    // 첫 도달 강조 (한 번만) — 미니 화면이 바탕화면 그림에 묻혀 잘 안 보임
+    function hideTip() { if (tip) tip.classList.remove("on"); }
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        setTimeout(() => {
+          st.classList.remove("spot"); void st.offsetWidth; st.classList.add("spot");
+          if (tip && shape !== "bar") {
+            tip.style.left = (st.offsetLeft + st.offsetWidth / 2) + "px";
+            tip.style.top = Math.max(8, st.offsetTop - 40) + "px";
+            tip.classList.add("on");
+            setTimeout(hideTip, 3600);
+          }
+        }, 350);
+      }, { threshold: 0.55 });
+      io.observe(desk);
+    }
+    st.addEventListener("animationend", () => st.classList.remove("spot"));
     window.addEventListener("resize", () => render());
     render();
   })();
