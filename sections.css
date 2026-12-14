@@ -203,6 +203,26 @@ main, .foot { position: relative; z-index: 1; }
 .b-strip img { width: 100%; border-radius: 4px; outline: 3px solid transparent; outline-offset: 1px; }
 .b-strip button[aria-current="true"] img { outline-color: #3d56e0; }
 .b-strip button[aria-current="true"] { color: var(--l-ink); font-weight: 700; }
+.b-dual { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+.b-pane { display: grid; grid-template-rows: auto 1fr; min-height: 0; min-width: 0; }
+.b-pane + .b-link + .b-pane, .b-dual > .b-pane:last-child { border-left: 1px solid #dfe2ea; }
+.b-ph { border: 0; background: #f3f4f8; font: inherit; font-size: 13px; font-weight: 700; color: var(--l-muted); padding: 8px 12px; text-align: center; cursor: pointer; border-bottom: 2px solid transparent; }
+.b-ph:hover { background: #e9ecf5; }
+.b-dual[data-sel="0"] .b-pane[data-i="0"] .b-ph, .b-dual[data-sel="1"] .b-pane[data-i="1"] .b-ph { color: var(--l-ink); border-bottom-color: #3d56e0; }
+.b-link { position: absolute; z-index: 2; left: 50%; top: 4px; transform: translateX(-50%); width: 30px; height: 30px; border-radius: 50%; border: 1px solid #d6d9e2; background: #fff; color: #8a90a2; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.b-link svg { width: 18px; height: 18px; }
+.b-link:hover { background: #eef1fb; }
+.b-link[aria-pressed="true"] { color: #3d56e0; border-color: #3d56e0; }
+.b-dual .b-scroll { scroll-behavior: auto; }
+.b-dual .b-scroll img { width: min(92%, 520px); }
+@media (max-width: 640px) {
+  .b-dual { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
+  .b-pane { display: contents; }
+  .b-ph { grid-row: 1; }
+  .b-dual > .b-pane .b-scroll { grid-row: 2; grid-column: 1 / -1; }
+  .b-dual[data-sel="0"] .b-pane[data-i="1"] .b-scroll, .b-dual[data-sel="1"] .b-pane[data-i="0"] .b-scroll { display: none; }
+  .b-link { display: none; }
+}
 .b-scroll { overflow-y: auto; scroll-behavior: smooth; display: flex; flex-direction: column; align-items: center; padding: 0 0 24px; }
 .b-scroll img { width: min(80%, 520px); display: block; }
 .b-page { position: absolute; inset: 0; display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; }

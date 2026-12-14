@@ -15,7 +15,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="sections.css?v=fb866b42">
+<link rel="stylesheet" href="sections.css?v=6d0f9631">
 <link rel="stylesheet" href="style.css?v=35be0f5e">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -336,14 +336,14 @@
     </div>
     <div class="ui-board" data-ui id="boardCanvas" aria-label="레퍼런스 보드 체험">
       <div class="b-free" id="bFree"></div>
-      <div class="b-toon" id="bToon" hidden><div class="b-strip" id="bStrip" aria-label="쪽 줄"></div><div class="b-scroll" id="bScroll" tabindex="0" aria-label="웹툰 보기. 위아래로 스크롤해요"></div></div>
+      <div class="b-toon" id="bToon" hidden><div class="b-strip" id="bStrip" aria-label="쪽 줄"></div><div class="b-dual" id="bDual" data-sel="1"><div class="b-pane" data-i="0"><button type="button" class="b-ph">7화 콘티</button><div class="b-scroll" tabindex="0" aria-label="7화 콘티. 위아래로 스크롤해요"></div></div><button type="button" class="b-link" id="bLink" aria-pressed="true" title="두 칸 같이 내리기 · 따로 내리기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5l3-3M7 9.5l-1.8 1.8a2.6 2.6 0 0 0 3.7 3.7L10.7 13M13 10.5l1.8-1.8a2.6 2.6 0 0 0-3.7-3.7L9.3 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="b-pane" data-i="1"><button type="button" class="b-ph">7화 완성</button><div class="b-scroll" id="bScroll" tabindex="0" aria-label="7화 완성. 위아래로 스크롤해요"></div></div></div></div>
       <div class="b-page" id="bPage" hidden><button type="button" class="b-nav" id="bPrev" aria-label="앞 쪽">‹</button><figure class="b-spread"><img id="bPageImg" src="img/mg_1.webp" alt="1쪽"><img id="bPageImg2" src="img/mg_2.webp" alt="2쪽"></figure><button type="button" class="b-nav" id="bNext" aria-label="다음 쪽">›</button><span class="b-count" id="bCount" aria-live="polite">1–2 / 6쪽</span></div>
     </div>
     <p class="board-hint" id="boardHint">그림을 끌어 보세요 · 두 번 누르면 크게 · 화살표 키로도 옮겨요</p>
   </div>
   <ul class="feat-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 28px">
     <li><b>돌리고 뒤집기</b>크기와 방향을 마음대로 바꿔요.</li>
-    <li><b>웹툰 · 페이지 보기</b>세로로 이어 보거나 두 쪽씩 펼쳐 봐요.</li>
+    <li><b>웹툰 · 페이지 보기</b>콘티와 완성을 나란히 내려 보거나, 두 쪽씩 펼쳐 봐요.</li>
     <li><b>.clip · .psd · .cmc 열기</b>클립 스튜디오 · 포토샵 파일을 끌어 놓으면 열려요. 원본을 저장하면 보드도 바뀌어요.</li>
     <li><b>밸류 보기 · 스포이드</b>명암만 보거나, 색을 뽑아 팔레트로 모아요.</li>
     <li><b>투명하게 겹치기</b>자료만 작업 창 위에 띄워 둬요.</li>
@@ -596,7 +596,7 @@
 <script src="data.js?v=3d6ff3eb"></script>
 <script src="report_marks.js?v=b41c2ec2"></script>
 <script src="widgets.js?v=ad004795"></script>
-<script src="features.js?v=c51bec3a"></script>
+<script src="features.js?v=5d6f2b95"></script>
 <script src="page.js?v=47a626bb"></script>
 </body>
 </html>

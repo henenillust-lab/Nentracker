@@ -355,25 +355,51 @@
       });
     });
     // 웹툰 보기: 세로로 이어 보기 + 왼쪽 쪽 줄
-    const strip = $("#bStrip"), scroll = $("#bScroll");
+    const strip = $("#bStrip"), scroll = $("#bScroll"), dual = $("#bDual"), linkB = $("#bLink");
+    const panes = $$("#bDual .b-scroll");
     // 2026-12-08 헤넨 님: 웹툰 = 콘티 느낌 세로 그림 · 페이지 = 두 쪽 펼침 만화 (자유 보기 그림과 따로 · tools/landing/board_pages.py)
     const TOON = Array.from({ length: 6 }, (_, i) => `img/toon_${String(i + 1).padStart(2, "0")}.webp`);  // 2026-12-15 임의 컬러 웹툰 6장 (tools/landing/toon_color.py)
+    const CONTI = TOON.map((s) => s.replace("toon_", "conti_"));  // 같은 칸 짜임의 연필 콘티 = 나란히 보기 왼쪽 탭 (앱 0.9.55 나란히 보기)
     const MANGA = [1, 2, 3, 4, 5, 6].map((n) => `img/mg_${n}.webp`);
     TOON.forEach((src, i) => {
       const b = document.createElement("button");
       b.type = "button"; b.innerHTML = `<img src="${src}" alt="">${i + 1}쪽`; b.setAttribute("aria-label", `${i + 1}쪽으로`);
-      b.addEventListener("click", () => scroll.children[i].scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }));
+      b.addEventListener("click", () => {
+        const sel = panes[+dual.dataset.sel];
+        sel.scrollTo({ top: sel.children[i].offsetTop, behavior: reduce ? "auto" : "smooth" });
+      });
       strip.appendChild(b);
-      const im = document.createElement("img");
-      im.src = src; im.alt = `${i + 1}쪽`; im.loading = "lazy";
-      scroll.appendChild(im);
+      [CONTI[i], src].forEach((s, k) => {
+        const im = document.createElement("img");
+        im.src = s; im.alt = `${i + 1}쪽`; im.decoding = "async";  // lazy X = 두 칸 높이가 같아야 같이 내려가요
+        panes[k].appendChild(im);
+      });
     });
-    scroll.addEventListener("scroll", () => {
-      const top = scroll.scrollTop + scroll.clientHeight * 0.35;
-      let cur = 0;
-      [...scroll.children].forEach((im, i) => { if (im.offsetTop <= top) cur = i; });
-      [...strip.children].forEach((b, i) => b.setAttribute("aria-current", String(i === cur)));
-    }, { passive: true });
+    // 나란히 보기: 사슬을 이으면 같은 쪽 · 쪽 안 같은 비율로 같이 내림 · 끊으면 따로 · 칸 머리 = 그 칸 고름
+    let linked = true, echo = null;
+    function spot(p) {
+      const top = p.scrollTop; let i = 0;
+      [...p.children].forEach((im, k) => { if (im.offsetTop <= top) i = k; });
+      const im = p.children[i];
+      return { i, f: Math.min(1, (top - im.offsetTop) / Math.max(1, im.offsetHeight)) };
+    }
+    panes.forEach((p, k) => {
+      p.addEventListener("scroll", () => {
+        if (echo === p) { echo = null; return; }
+        if (linked) {
+          const o = panes[1 - k], s = spot(p), im = o.children[s.i];
+          const want = Math.round(im.offsetTop + s.f * im.offsetHeight);
+          if (Math.abs(o.scrollTop - want) > 1) { echo = o; o.scrollTop = want; }
+        }
+        if (k !== +dual.dataset.sel && !linked) return;
+        const top = p.scrollTop + p.clientHeight * 0.35; let cur = 0;
+        [...p.children].forEach((im, i) => { if (im.offsetTop <= top) cur = i; });
+        [...strip.children].forEach((b, i) => b.setAttribute("aria-current", String(i === cur)));
+      }, { passive: true });
+      p.addEventListener("pointerdown", () => { dual.dataset.sel = k; });
+    });
+    $$("#bDual .b-ph").forEach((h, k) => h.addEventListener("click", () => { dual.dataset.sel = k; }));
+    linkB.addEventListener("click", () => { linked = !linked; linkB.setAttribute("aria-pressed", String(linked)); });
     strip.children[0].setAttribute("aria-current", "true");
     // 페이지 보기: 두 쪽씩 펼쳐 넘기기 (왼쪽 = 홀수 쪽)
     let pg = 0;
@@ -390,7 +416,7 @@
     showPage(0);
     // 보기 바꾸기
     const views = { free: $("#bFree"), toon: $("#bToon"), page: $("#bPage") };
-    const HINT = { free: "그림을 끌어 보세요 · 두 번 누르면 크게 · 화살표 키로도 옮겨요", toon: "위아래로 스크롤해요 · 왼쪽 쪽 줄을 누르면 그 쪽으로 가요", page: "‹ › 단추나 화살표 키로 두 쪽씩 넘겨요" };
+    const HINT = { free: "그림을 끌어 보세요 · 두 번 누르면 크게 · 화살표 키로도 옮겨요", toon: "콘티와 완성을 나란히 같이 내려요 · 위 칸 이름을 누르면 그 칸을 골라요", page: "‹ › 단추나 화살표 키로 두 쪽씩 넘겨요" };
     $$("#boardModes button").forEach((b) => b.addEventListener("click", () => {
       $$("#boardModes button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
       Object.entries(views).forEach(([k, el]) => (el.hidden = k !== b.dataset.mode));
