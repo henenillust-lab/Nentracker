@@ -357,7 +357,7 @@
     // 웹툰 보기: 세로로 이어 보기 + 왼쪽 쪽 줄
     const strip = $("#bStrip"), scroll = $("#bScroll");
     // 2026-12-08 헤넨 님: 웹툰 = 콘티 느낌 세로 그림 · 페이지 = 두 쪽 펼침 만화 (자유 보기 그림과 따로 · tools/landing/board_pages.py)
-    const TOON = Array.from({ length: 13 }, (_, i) => `img/toon_${String(i + 1).padStart(2, "0")}.webp`);  // 헤넨 님 웹툰 13장 (tools/landing/toon_web.py)
+    const TOON = Array.from({ length: 6 }, (_, i) => `img/toon_${String(i + 1).padStart(2, "0")}.webp`);  // 2026-12-15 임의 컬러 웹툰 6장 (tools/landing/toon_color.py)
     const MANGA = [1, 2, 3, 4, 5, 6].map((n) => `img/mg_${n}.webp`);
     TOON.forEach((src, i) => {
       const b = document.createElement("button");
