@@ -465,3 +465,15 @@ main, .foot { position: relative; z-index: 1; }
 #multi .steps, #deadline .steps { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
 #deadline .steps { max-width: 1080px; }
 @media (max-width: 760px) { #multi .steps, #deadline .steps { grid-template-columns: 1fr; } }
+
+/* 0.9.60 새 기능 표시 (시안 553) — 이름 끝 작은 NEW 알약 · 새 줄은 바탕을 아주 옅게 · 배포 뒤 한두 판 지나면 뗌 */
+.new { display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 1px 6px 0; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .06em; line-height: 16px; color: #fff; background: #3d56e0; }
+.nav .new, .band-night .new, .band-slate .new, .fs.night .new, .cat .new { background: var(--accent); color: #1e1206; }
+.cat h2 .new { font-size: 14px; vertical-align: 14px; }
+.idx b .new { color: #fff; font-size: 11px; align-self: auto; }  /* .idx span(흐린 글)이 덮지 않게 */
+.steps li b span.new { color: #fff; font-size: 11px; }  /* .steps span:not(.bar)(흐린 글 · 14.5px)보다 세게 */
+.fs.night .steps li b span.new { color: #1e1206; }
+.idx li:has(b .new:not([hidden])) a { background: rgba(61, 86, 224, .05); }
+.idx li:has(b .new:not([hidden])) a:hover { background: var(--l-card); }
+.idx-cat .new { vertical-align: 1px; }
+.feat-chip { display: inline-block; margin: 22px 0 0; padding: 8px 16px; border-radius: 999px; font-size: 15px; background: rgba(255, 255, 255, .08); color: rgba(226, 232, 245, .82); }

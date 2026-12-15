@@ -15,7 +15,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="sections.css?v=6d0f9631">
+<link rel="stylesheet" href="sections.css?v=bc735024">
 <link rel="stylesheet" href="style.css?v=35be0f5e">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -28,7 +28,8 @@
   <a class="nav-mark" href="#top" aria-label="넨트래커 처음으로"><img src="img/logo.png" alt="" width="26" height="26"><span>넨트래커</span><sup>BETA</sup></a>
   <nav class="nav-links" aria-label="페이지 안">
     <a href="#cat-work">작업 도우미</a>
-    <a href="#cat-make">창작 도구</a>
+    <a href="#cat-make">창작 도구<span class="new" data-since="0.9.60">NEW</span></a>
+    <a href="#cat-play" data-since="0.9.60">이야기 놀이<span class="new">NEW</span></a>
     <a href="#cat-pet">다마고치</a>
     <a href="#cat-multi">이웃</a>
     <a href="#faq">자주 묻는 것</a>
@@ -62,7 +63,7 @@
           <a class="btn-dl" href="https://github.com/henenillust-lab/Nentracker/releases/latest/download/Nentracker_Setup.exe"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span>무료로 받기</span></a>
           <a class="btn-link" href="#features">무엇을 할 수 있나요 <span aria-hidden="true">›</span></a>
         </div>
-        <p class="meta">윈도우 10 · 11 (64비트) · BETA <span data-nt="ver">0.9.57.2</span> · <span data-nt="size">206MB</span> · <span class="nw">누적 다운로드 <b data-nt="dl">231</b>회</span></p>
+        <p class="meta">윈도우 10 · 11 (64비트) · BETA <span data-nt="ver">0.9.60</span> · <span data-nt="size">208MB</span> · <span class="nw">누적 다운로드 <b data-nt="dl">262</b>회</span></p>
       </div>
       <div class="slide" data-slide="1" aria-hidden="true">
         <p class="big">켜 두기만 하면<br>시간이 쌓여요</p>
@@ -101,7 +102,15 @@
     <h3 class="idx-cat">창작 도구</h3>
     <ul class="idx">
       <li><a href="#board"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="11" height="9" rx="2"/><rect x="9.5" y="10.5" width="11" height="9.5" rx="2"/><path d="M11.5 18l2.5-2.6 2 2 1.4-1.4 2.1 2"/></svg></span><b>레퍼런스 보드</b><span>참고 자료를 띄워 두고 작업해요</span></a></li>
-      <li data-since="0.9.48"><a href="#archive"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.3 4.5 4 4.8v13c3.3-.3 6 .2 8 1.7 2-1.5 4.7-2 8-1.7v-13c-3.3-.3-6 .2-8 1.7z"/><path d="M12 6.5v13"/></svg></span><b>아카이브</b><span>캐릭터 · 세계관 설정을 모아요</span></a></li>
+      <li data-since="0.9.60"><a href="#topic"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></svg></span><b>오늘의 주제 · 크로키<span class="new">NEW</span></b><span>랜덤 키워드로 그릴 주제를 만들어요</span></a></li>
+      <li data-since="0.9.48"><a href="#archive"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.3 4.5 4 4.8v13c3.3-.3 6 .2 8 1.7 2-1.5 4.7-2 8-1.7v-13c-3.3-.3-6 .2-8 1.7z"/><path d="M12 6.5v13"/></svg></span><b>아카이브<span class="new" data-since="0.9.60">NEW</span></b><span>캐릭터와 세계관 설정을 모아 두고 나눠요</span></a></li>
+      <li data-since="0.9.60"><a href="#writer"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5h4.5L19 10a2.1 2.1 0 0 0-3-3l-9.5 9.5z"/><path d="M14 9l3 3M13 19.5h6"/></svg></span><b>시나리오 라이터<span class="new">NEW</span></b><span>대본과 콘티를 한 곳에서 써요</span></a></li>
+    </ul>
+  </div>
+  <div class="idx-group" data-since="0.9.60">
+    <h3 class="idx-cat">이야기 놀이<span class="new">NEW</span></h3>
+    <ul class="idx">
+      <li><a href="#rp"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5A2 2 0 0 1 6.5 4.5h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H11l-4.5 4v-4h0a2 2 0 0 1-2-2z"/><path d="M8.5 9.5h7M8.5 12h4.5"/></svg></span><b>역극 · TRPG<span class="new">NEW</span></b><span>내 캐릭터로 역극과 TRPG를 즐겨요</span></a></li>
     </ul>
   </div>
   <div class="idx-group">
@@ -318,7 +327,7 @@
 <!-- ═════ 갈래: 창작 도구 ═════ -->
 <section class="cat" id="cat-make" aria-labelledby="h-cat-make">
   <h2 id="h-cat-make">창작 도구</h2>
-  <p>만드는 사람의 작업 곁에 두는 도구예요.</p>
+  <p>자료를 띄우고, 설정을 모으고, 이야기를 써요.</p>
 </section>
 
 <!-- ═════ 짙은 남회색: 레퍼런스 보드 (체험) ═════ -->
@@ -350,19 +359,44 @@
   </ul>
 </section>
 
+<!-- ═════ 밝음: 오늘의 주제 · 크로키 (0.9.60 · 시안 553 · 실제 앱 화면 셋) ═════ -->
+<section class="band band-light" id="topic" aria-labelledby="h-topic" data-since="0.9.60">
+  <div class="feat">
+    <div class="feat-text">
+      <p class="eyebrow dark">오늘의 주제 · 크로키 <span class="new">NEW</span></p>
+      <h2 id="h-topic">뭘 그릴지<br>고민될 때</h2>
+      <p class="lead-p">키워드를 랜덤하게 뽑아서 그릴 주제를 만들어요. 마음에 드는 주제가 나오면 바로 타이머를 켜고 시작해요.</p>
+      <div class="sw-btns" role="tablist" aria-label="오늘의 주제 화면 고르기" data-switch="topic">
+        <button type="button" role="tab" aria-selected="true" data-src="img/l_topic_roll.webp" data-cap="주제 굴리기: 키워드를 뽑아 오늘 그릴 주제를 만들어요.">주제 굴리기</button>
+        <button type="button" role="tab" aria-selected="false" data-src="img/l_topic_done.webp" data-cap="다 그렸어요: 그린 그림과 한 줄 메모를 주제와 같이 남겨요.">다 그렸어요</button>
+        <button type="button" role="tab" aria-selected="false" data-src="img/l_topic_croquis.webp" data-cap="크로키: 내 레퍼런스 그림을 정해 둔 시간마다 한 장씩 넘겨 보여 줘요.">크로키</button>
+      </div>
+      <ul class="feat-list">
+        <li><b>키워드 고정</b>마음에 드는 키워드는 그대로 두고 나머지만 다시 뽑을 수 있어요.</li>
+        <li><b>주제 기록</b>다 그린 그림과 한 줄 메모가 달력에 차곡차곡 남아요.</li>
+        <li><b>크로키</b>내 레퍼런스 그림을 정해 둔 시간마다 한 장씩 넘겨 보여 줘요.</li>
+      </ul>
+    </div>
+    <figure class="feat-shot screen" data-screen="topic">
+      <img src="img/l_topic_roll.webp" width="1600" height="994" alt="주제 굴리기: 키워드를 뽑아 오늘 그릴 주제를 만들어요." loading="lazy">
+      <figcaption>주제 굴리기: 키워드를 뽑아 오늘 그릴 주제를 만들어요.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- ═════ 밤하늘: 아카이브 (흐름 영상 · 0.9.47 · 옆에 띄우기 0.9.48) ═════ -->
 <section class="fs night" id="archive" aria-labelledby="h-archive" data-since="0.9.48" style="--ar:1.553">
   <div class="fs-head">
-    <p class="eyebrow dark">아카이브</p>
+    <p class="eyebrow dark">아카이브 <span class="new" data-since="0.9.60">NEW</span></p>
     <h2 id="h-archive">캐릭터와 세계관을<br>한곳에 정리해요</h2>
-    <p class="lead dark">내 캐릭터와 세계관 설정을 한곳에 모아 두는 설정집이에요.</p>
+    <p class="lead dark">캐릭터와 세계관 설정을 한곳에 모아 두고, 링크로 보여 줄 수도 있어요.</p>
   </div>
 
   <figure class="film">
-    <video data-t="img/archive_flow_t.json" width="1440" height="927" muted loop playsinline preload="metadata" poster="img/archive_flow_poster.webp"
-      aria-label="넨트래커 아카이브 창. 캐릭터 목록에서 헨냥이를 열고, 관계도와 소장함을 차례로 봐요">
-      <source src="img/archive_flow.webm" type="video/webm">
-      <source src="img/archive_flow.mp4" type="video/mp4">
+    <video data-t="img/archive_flow_t.json?v=0960" width="1440" height="927" muted loop playsinline preload="metadata" poster="img/archive_flow_poster.webp?v=0960"
+      aria-label="넨트래커 아카이브 창. 캐릭터 목록에서 헨냥이를 열고, 관계도와 소장함을 본 뒤 공유 링크를 만드는 화면을 열어요">
+      <source src="img/archive_flow.webm?v=0960" type="video/webm">
+      <source src="img/archive_flow.mp4?v=0960" type="video/mp4">
     </video>
     <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
   </figure>
@@ -372,6 +406,7 @@
     <li><button type="button" data-at="page"><span class="bar"><i></i></span><b>캐릭터 쪽</b><span>외형 그림 · 팔레트 · 설정 글</span></button></li>
     <li><button type="button" data-at="map"><span class="bar"><i></i></span><b>관계도</b><span>서로 부르는 이름을 선에</span></button></li>
     <li><button type="button" data-at="gallery"><span class="bar"><i></i></span><b>소장함</b><span>받은 그림을 그린 사람과 함께</span></button></li>
+    <li data-since="0.9.60"><button type="button" data-at="share"><span class="bar"><i></i></span><b>공유 링크<span class="new">NEW</span></b><span>기한을 정해 링크로 보여 줘요</span></button></li>
   </ol>
 
   <ul class="facts">
@@ -379,6 +414,62 @@
     <li><b>나만 보기</b><span>보여 줄 것과 숨길 것을 골라요.</span></li>
     <li><b>저절로 사본</b><span>예전 판으로 되돌릴 수 있어요.</span></li>
   </ul>
+</section>
+
+<!-- ═════ 밝음: 시나리오 라이터 (0.9.60 · 좌우 뒤집음) ═════ -->
+<section class="band band-light" id="writer" aria-labelledby="h-writer" data-since="0.9.60">
+  <div class="feat flip">
+    <div class="feat-text">
+      <p class="eyebrow dark">시나리오 라이터 <span class="new">NEW</span></p>
+      <h2 id="h-writer">대본과 콘티를<br>한 곳에서 써요</h2>
+      <p class="lead-p">대사와 지문을 쓰다가 컷 카드로 바꿔 그림을 붙여요. 쓰는 동안의 시간도 그 작품의 작업 시간으로 기록돼요.</p>
+      <div class="sw-btns" role="tablist" aria-label="시나리오 라이터 화면 고르기" data-switch="writer">
+        <button type="button" role="tab" aria-selected="true" data-src="img/l_writer_script.webp" data-cap="대본: 인물 이름과 대사, 지문을 줄마다 나눠 써요.">대본</button>
+        <button type="button" role="tab" aria-selected="false" data-src="img/l_writer_cuts.webp" data-cap="컷 카드: 같은 원고를 컷 카드로 바꿔 보고 그림을 붙여요.">컷 카드</button>
+        <button type="button" role="tab" aria-selected="false" data-src="img/l_writer_branch.webp" data-cap="분기 판: 장면 카드를 화살표로 이어 갈림길을 한눈에 봐요.">분기 판</button>
+      </div>
+      <ul class="feat-list">
+        <li><b>인물 자동 완성</b>초성만 입력해도 아카이브에 있는 인물이 떠요.</li>
+        <li><b>분기 판</b>장면 카드를 화살표로 이어 보고, 막힌 길이 없는지 확인해요.</li>
+        <li><b>내보내기</b>다 쓴 원고는 MD · PDF · TXT로 저장해요.</li>
+      </ul>
+    </div>
+    <figure class="feat-shot screen" data-screen="writer">
+      <img src="img/l_writer_script.webp" width="1600" height="994" alt="대본: 인물 이름과 대사, 지문을 줄마다 나눠 써요." loading="lazy">
+      <figcaption>대본: 인물 이름과 대사, 지문을 줄마다 나눠 써요.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════ 갈래: 이야기 놀이 (0.9.60) ═════ -->
+<section class="cat" id="cat-play" aria-labelledby="h-cat-play" data-since="0.9.60">
+  <h2 id="h-cat-play">이야기 놀이 <span class="new">NEW</span></h2>
+  <p>작업을 쉬는 동안 내 캐릭터와 이야기를 즐겨요.</p>
+</section>
+
+<!-- ═════ 짙은 남회색: 역극 · TRPG (0.9.60) ═════ -->
+<section class="band band-slate" id="rp" aria-labelledby="h-rp" data-since="0.9.60">
+  <div class="feat">
+    <div class="feat-text">
+      <p class="eyebrow">역극 · TRPG <span class="new">NEW</span></p>
+      <h2 id="h-rp">내 캐릭터로<br>이야기를 이어 가요</h2>
+      <p class="lead-p">캠핑장 이야기 칸에서 아카이브 캐릭터로 역극을 쓰거나, 주사위를 굴리며 TRPG를 즐겨요.</p>
+      <div class="sw-btns" role="tablist" aria-label="역극 · TRPG 화면 고르기" data-switch="rp">
+        <button type="button" role="tab" aria-selected="true" data-src="img/l_rp_write.webp" data-cap="역극: 말하는 인물을 바꿔 가며 대사와 지문을 이어 써요.">역극</button>
+        <button type="button" role="tab" aria-selected="false" data-src="img/l_rp_trpg.webp" data-cap="TRPG: 주사위를 굴리면 성공인지 실패인지 바로 알려 줘요.">TRPG</button>
+      </div>
+      <ul class="feat-list">
+        <li><b>인물 바꿔 쓰기</b>Alt+숫자로 말하는 인물을 바꿔 가며 대사와 지문을 써요.</li>
+        <li><b>주사위 판정</b>주사위를 굴리면 성공인지 실패인지 바로 알려 줘요.</li>
+        <li><b>기록으로 남기기</b>끝난 이야기는 아카이브에 기록으로 남겨 둘 수 있어요.</li>
+      </ul>
+      <p class="feat-chip">내가 만든 캐릭터로 직접 이야기를 써요</p>
+    </div>
+    <figure class="feat-shot screen" data-screen="rp">
+      <img src="img/l_rp_write.webp" width="1600" height="1017" alt="역극: 말하는 인물을 바꿔 가며 대사와 지문을 이어 써요." loading="lazy">
+      <figcaption>역극: 말하는 인물을 바꿔 가며 대사와 지문을 이어 써요.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <!-- ═════ 갈래: 다마고치 ═════ -->
@@ -571,7 +662,7 @@
       <h2 id="h-cta" class="cta-title">오늘부터<br>같이 작업해 봐요</h2>
       <p>설치 파일을 받아 실행하면 바로 기록이 시작돼요. 로그인 없이도 써요.</p>
       <a class="btn btn-dark" href="https://github.com/henenillust-lab/Nentracker/releases/latest/download/Nentracker_Setup.exe">무료로 받기 · 윈도우</a>
-      <p class="cta-meta">BETA <span data-nt="ver">0.9.57.2</span> · <a href="https://github.com/henenillust-lab/Nentracker/releases/latest">GitHub 릴리스에서 보기</a></p>
+      <p class="cta-meta">BETA <span data-nt="ver">0.9.60</span> · <a href="https://github.com/henenillust-lab/Nentracker/releases/latest">GitHub 릴리스에서 보기</a></p>
     </div>
     <div class="cta-pet" aria-hidden="true">
       <p class="cta-bubble" id="ctaBubble">왔냥? 기다렸다냥!</p>
