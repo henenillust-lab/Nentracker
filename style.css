@@ -41,7 +41,8 @@ a { color: inherit; }
 .nav-mark { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 750; }
 .nav-mark sup { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
 .nav-links { display: flex; gap: clamp(16px, 3vw, 36px); }
-.nav-links a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav-links a { text-decoration: none; color: var(--muted); transition: color .2s; white-space: nowrap; }
+@media (max-width: 960px) { .nav-links { display: none; } }   /* 태블릿 폭 = 글이 두 줄로 접혀 숨김 (목차는 아래 칸에 있음 · 2026-12-22) */
 .nav-links a:hover { color: var(--ink); }
 .nav-dl { text-decoration: none; background: var(--accent); color: var(--accent-ink); font-weight: 750; padding: 8px 16px; border-radius: 999px; transition: background .2s; }
 .nav-dl:hover { background: #ffb062; }
@@ -303,3 +304,8 @@ body { background: var(--night); }
 .fs .flow-note { text-align: center; }
 /* 작게 보기 = 바탕화면 배경 (2026-12-08) */
 .mini-desk .desk-bg { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; border-radius: 0; }
+
+/* 웹에서 열기 */
+.nav-act { display: flex; align-items: center; gap: 8px; flex: none; }
+.nav-web { text-decoration: none; color: var(--ink); font-weight: 650; padding: 7px 15px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .28); transition: background .2s; white-space: nowrap; }
+.nav-web:hover { background: rgba(255, 255, 255, .14); }
