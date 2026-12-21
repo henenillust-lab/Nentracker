@@ -334,12 +334,14 @@ main, .foot { position: relative; z-index: 1; }
 
 /* 처리방침 페이지 */
 .doc-bar { display: flex; justify-content: space-between; align-items: center; padding: 20px calc(var(--m) + var(--pad)); }
-.doc-bar .mark { text-decoration: none; }
+.doc-bar .mark { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 750; }
+.doc-bar .mark sup { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
 .doc-back { font-size: var(--t-s); color: var(--muted); text-decoration: none; }
 .doc-back:hover { color: var(--ink); }
 .doc-main { max-width: 760px; margin: 48px auto 0; padding: 0 24px; }
 .doc-main h1 { font-size: var(--t-l); }
 .doc-lead { margin-top: 16px; color: var(--muted); font-size: var(--t-s); }
+.doc-old { margin-top: 48px; color: var(--muted); font-size: var(--t-s); }
 .doc-body { margin-top: 40px; }
 .doc-body h2 { font-size: var(--t-m); margin: 56px 0 16px; }
 .doc-body p { margin: 14px 0; }
@@ -349,6 +351,10 @@ main, .foot { position: relative; z-index: 1; }
 .doc-body table { border-collapse: collapse; width: 100%; font-size: var(--t-s); }
 .doc-body th, .doc-body td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #2a303b; }
 .doc-body th { color: var(--muted); font-weight: 650; }
+@media (max-width: 900px) {
+  .doc-bar, .doc .foot { padding-left: 24px; padding-right: 24px; }
+  .doc-body table:has(th:nth-child(4)) { min-width: 640px; }   /* 네 칸 표 = 글이 세로로 늘어지지 않게 옆으로 넘겨 봄 */
+}
 
 /* 태블릿 · 휴대폰 */
 @media (max-width: 900px) {
