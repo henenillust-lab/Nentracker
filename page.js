@@ -334,6 +334,19 @@
       v.currentTime = (T.chap || {})[b.dataset.at] ?? 0; user = false; play();
     }));
   });
+  /* ── 폰 · 패드 칸([data-films]): 단계 없는 영상 여럿 = 보일 때만 재생 · 단추 하나로 모두 멈춤 (0.9.75) ── */
+  document.querySelectorAll("[data-films]").forEach((box) => {
+    const vs = [...box.querySelectorAll("video")], pp = box.querySelector(".film-pp");
+    if (RM) { vs.forEach((v) => (v.controls = true)); if (pp) pp.hidden = true; return; }
+    let user = false, shown = false;
+    const run = () => vs.forEach((v) => { if (shown && !user) v.play().catch(() => {}); else v.pause(); });
+    new IntersectionObserver((es) => es.forEach((e) => { shown = e.isIntersecting; run(); }), { threshold: 0.2 }).observe(box);
+    if (pp) pp.addEventListener("click", () => {
+      user = !user; run();
+      pp.setAttribute("aria-label", user ? "재생" : "일시 정지");
+      pp.querySelector("path").setAttribute("d", user ? "M8 5.5v13l10-6.5z" : "M8 5h3v14H8zM13 5h3v14h-3z");
+    });
+  });
   /* ── 들어올 때: 칸마다 제목 → 글 → 그림 차례로 ── */
   const io = new IntersectionObserver((ents) => {
     ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
@@ -436,6 +449,8 @@
     const num = (v) => v.split(".").map((x) => parseInt(x, 10) || 0);
     const ge = (a, b) => { const x = num(a), y = num(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return true; };
     if (info.ver) document.querySelectorAll("[data-since][hidden]").forEach((el) => { if (ge(info.ver, el.dataset.since)) el.hidden = false; });
+    // 새 칸이 대신하는 예전 칸 = data-until 판이 릴리스되면 뺌 (0.9.75 역극 · 아카이브 영상)
+    if (info.ver) document.querySelectorAll("[data-until]").forEach((el) => { if (ge(info.ver, el.dataset.until)) el.remove(); });
     if (info.size) put("size", Math.round(info.size / 1e6) + "MB");
     if (info.dl) put("dl", info.dl.toLocaleString("ko-KR"));
   })();

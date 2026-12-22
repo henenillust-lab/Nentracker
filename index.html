@@ -15,7 +15,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="sections.css?v=2e72e020">
+<link rel="stylesheet" href="sections.css?v=8b8f3e40">
 <link rel="stylesheet" href="style.css?v=86d2dc30">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -295,32 +295,34 @@
 </section>
 
 <!-- ═════ 밝음: 미니 화면 ═════ -->
-<section class="band band-light" id="mini" aria-labelledby="h-mini">
-  <div class="mini-head">
+<section class="fs" id="mini" aria-labelledby="h-mini" style="--ar:1.6">
+  <div class="fs-head">
     <p class="eyebrow dark">미니 화면</p>
-    <h2 id="h-mini">작게 접어 두고 작업해요</h2>
-    <p class="lead-p">기록 · 뽀모도로 · 마감을 작은 창 하나에 모아 두고 작업해요.</p>
-    <div class="sw-btns" role="tablist" aria-label="미니 화면 모양" id="miniShapes">
-      <button type="button" role="tab" aria-selected="true" data-shape="col">세로형</button>
-      <button type="button" role="tab" aria-selected="false" data-shape="strip">가로형</button>
-      <button type="button" role="tab" aria-selected="false" data-shape="bar">바형</button>
-    </div>
+    <h2 id="h-mini">작게 접어 두고<br>작업해요</h2>
+    <p class="lead dark">기록 · 뽀모도로 · 마감을 작은 창 하나에 모아 두고 작업해요.</p>
   </div>
-  <figure class="mini-desk-fig">
-    <div class="mini-desk" id="miniDesk">
-      <img class="desk-app desk-bg" src="img/desk_bg.webp" width="1600" height="1000" alt="그림 작업 창을 열어 둔 윈도우 바탕화면" loading="lazy">
-      <div class="mini-caps" id="miniCaps">
-        <button type="button" class="mini-add" id="miniAdd" aria-pressed="true" title="마감 · 뽀모도로 · 할 일 · 메모를 한꺼번에 붙이고 떼요"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>위젯 떼기</span></button>
-      </div>
-      <div class="mini-stack" id="miniStack" tabindex="0" role="group" aria-label="미니 화면 묶음. 끌거나 화살표 키로 옮겨요"></div>
-      <p class="mini-tip" id="miniTip" aria-hidden="true">끌어서 옮겨 보세요</p>
-    </div>
-    <figcaption id="miniCap">세로형: 미니 화면 아래에 기능 창이 차례로 붙어요.</figcaption>
+
+  <figure class="film">
+    <video data-t="img/mini_flow_t.json?v=0975" width="1440" height="900" muted loop playsinline preload="metadata" poster="img/mini_flow_poster.webp?v=0975"
+      aria-label="그림 작업 창 위의 미니 화면. 마감과 뽀모도로 창을 끌어다 붙이고, 가로 띠로 바꿔 작업 표시줄 위에 붙여요">
+      <source src="img/mini_flow.webm?v=0975" type="video/webm">
+      <source src="img/mini_flow.mp4?v=0975" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
   </figure>
-  <ul class="feat-list mini-notes">
-    <li><b>세로형</b>미니 화면 아래로 기능 창이 붙어요.</li>
-    <li><b>가로형</b>기능이 한 줄 띠로 이어져요.</li>
-    <li><b>바형</b>작업 표시줄 위에 띠로 딱 붙어 있어요.</li>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="move"><span class="bar"><i></i></span><b>미니 화면</b><span>지금 쓰는 앱과 시간</span></button></li>
+    <li><button type="button" data-at="join"><span class="bar"><i></i></span><b>마감 붙이기</b><span>끌어다 대면 작게 붙어요</span></button></li>
+    <li><button type="button" data-at="pomo"><span class="bar"><i></i></span><b>뽀모도로 붙이기</b><span>남은 시간도 같이 봐요</span></button></li>
+    <li><button type="button" data-at="strip"><span class="bar"><i></i></span><b>가로형</b><span>한 줄 띠로 이어져요</span></button></li>
+    <li><button type="button" data-at="bar"><span class="bar"><i></i></span><b>바형</b><span>작업 표시줄 위에 붙어요</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>붙일 창 고르기</b><span>마감 · 뽀모도로 · 할 일 · 메모를 골라 붙여요.</span></li>
+    <li><b>다시 떼기</b><span>끌어내면 다시 따로 둘 수 있어요.</span></li>
+    <li><b>음악 플레이어</b><span>세로형 아래에 플레이어도 붙어요.</span></li>
   </ul>
 </section>
 
@@ -331,57 +333,65 @@
 </section>
 
 <!-- ═════ 짙은 남회색: 레퍼런스 보드 (체험) ═════ -->
-<section class="band band-slate" id="board" aria-labelledby="h-board">
-  <h2 id="h-board">참고 자료를 띄워 두고 작업해요</h2>
-  <p class="lead-p sub">참고 자료를 보드에 모아 두고 보면서 작업해요.</p>
-  <div class="board-wrap">
-    <div class="board-top">
-      <div class="sw-btns" role="tablist" aria-label="보기 고르기" id="boardModes">
-        <button type="button" role="tab" aria-selected="true" data-mode="free">자유 보기</button>
-        <button type="button" role="tab" aria-selected="false" data-mode="toon">웹툰 보기</button>
-        <button type="button" role="tab" aria-selected="false" data-mode="page">페이지 보기</button>
-      </div>
-      <button type="button" class="ghost" id="boardTidy">가지런히</button>
-    </div>
-    <div class="ui-board" data-ui id="boardCanvas" aria-label="레퍼런스 보드 체험">
-      <div class="b-free" id="bFree"></div>
-      <div class="b-toon" id="bToon" hidden><div class="b-strip" id="bStrip" aria-label="쪽 줄"></div><div class="b-dual" id="bDual" data-sel="1"><div class="b-pane" data-i="0"><button type="button" class="b-ph">7화 콘티</button><div class="b-scroll" tabindex="0" aria-label="7화 콘티. 위아래로 스크롤해요"></div></div><button type="button" class="b-link" id="bLink" aria-pressed="true" title="두 칸 같이 내리기 · 따로 내리기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5l3-3M7 9.5l-1.8 1.8a2.6 2.6 0 0 0 3.7 3.7L10.7 13M13 10.5l1.8-1.8a2.6 2.6 0 0 0-3.7-3.7L9.3 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="b-pane" data-i="1"><button type="button" class="b-ph">7화 완성</button><div class="b-scroll" id="bScroll" tabindex="0" aria-label="7화 완성. 위아래로 스크롤해요"></div></div></div></div>
-      <div class="b-page" id="bPage" hidden><button type="button" class="b-nav" id="bPrev" aria-label="앞 쪽">‹</button><figure class="b-spread"><img id="bPageImg" src="img/mg_1.webp" alt="1쪽"><img id="bPageImg2" src="img/mg_2.webp" alt="2쪽"></figure><button type="button" class="b-nav" id="bNext" aria-label="다음 쪽">›</button><span class="b-count" id="bCount" aria-live="polite">1–2 / 6쪽</span></div>
-    </div>
-    <p class="board-hint" id="boardHint">그림을 끌어 보세요 · 두 번 누르면 크게 · 화살표 키로도 옮겨요</p>
+<section class="fs night slate" id="board" aria-labelledby="h-board" style="--ar:1.589">
+  <div class="fs-head">
+    <p class="eyebrow dark">레퍼런스 보드</p>
+    <h2 id="h-board">참고 자료를<br>띄워 두고 작업해요</h2>
+    <p class="lead dark">참고 자료를 보드에 모아 두고 보면서 작업해요.</p>
   </div>
-  <ul class="feat-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 28px">
-    <li><b>돌리고 뒤집기</b>크기와 방향을 마음대로 바꿔요.</li>
-    <li><b>웹툰 · 페이지 보기</b>콘티와 완성을 나란히 내려 보거나, 두 쪽씩 펼쳐 봐요.</li>
-    <li><b>.clip · .psd · .cmc 열기</b>클립 스튜디오 · 포토샵 파일을 끌어 놓으면 열려요. 원본을 저장하면 보드도 바뀌어요.</li>
-    <li><b>밸류 보기 · 스포이드</b>명암만 보거나, 색을 뽑아 팔레트로 모아요.</li>
-    <li><b>투명하게 겹치기</b>자료만 작업 창 위에 띄워 둬요.</li>
+
+  <figure class="film">
+    <video data-t="img/board_flow_t.json?v=0975" width="1440" height="906" muted loop playsinline preload="metadata" poster="img/board_flow_poster.webp?v=0975"
+      aria-label="레퍼런스 보드. 그림을 옮기고 돌린 뒤 밸류 보기, 웹툰 보기, 페이지 보기로 바꿔요">
+      <source src="img/board_flow.webm?v=0975" type="video/webm">
+      <source src="img/board_flow.mp4?v=0975" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="free"><span class="bar"><i></i></span><b>자유 보기</b><span>옮기고 돌리고 크기를 바꿔요</span></button></li>
+    <li><button type="button" data-at="value"><span class="bar"><i></i></span><b>밸류 보기</b><span>명암만 남겨 봐요</span></button></li>
+    <li><button type="button" data-at="toon"><span class="bar"><i></i></span><b>웹툰 보기</b><span>콘티와 완성을 나란히 내려요</span></button></li>
+    <li><button type="button" data-at="page"><span class="bar"><i></i></span><b>페이지 보기</b><span>두 쪽씩 펼쳐 봐요</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>.clip · .psd · .cmc 열기</b><span>클립 스튜디오 · 포토샵 파일을 끌어 놓으면 열려요. 원본을 저장하면 보드도 바뀌어요.</span></li>
+    <li><b>스포이드</b><span>색을 뽑아 팔레트로 모아요.</span></li>
+    <li><b>투명하게 겹치기</b><span>자료만 작업 창 위에 띄워 둬요.</span></li>
   </ul>
 </section>
 
 <!-- ═════ 밝음: 오늘의 주제 · 크로키 (0.9.60 · 시안 553 · 실제 앱 화면 셋) ═════ -->
-<section class="band band-light" id="topic" aria-labelledby="h-topic" data-since="0.9.60">
-  <div class="feat">
-    <div class="feat-text">
-      <p class="eyebrow dark">오늘의 주제 · 크로키</p>
-      <h2 id="h-topic">뭘 그릴지<br>고민될 때</h2>
-      <p class="lead-p">키워드를 랜덤하게 뽑아서 그릴 주제를 만들어요. 마음에 드는 주제가 나오면 바로 타이머를 켜고 시작해요.</p>
-      <div class="sw-btns" role="tablist" aria-label="오늘의 주제 화면 고르기" data-switch="topic">
-        <button type="button" role="tab" aria-selected="true" data-src="img/l_topic_roll.webp" data-cap="주제 굴리기: 키워드를 뽑아 오늘 그릴 주제를 만들어요.">주제 굴리기</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_topic_done.webp" data-cap="다 그렸어요: 그린 그림과 한 줄 메모를 주제와 같이 남겨요.">다 그렸어요</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_topic_croquis.webp" data-cap="크로키: 내 레퍼런스 그림을 정해 둔 시간마다 한 장씩 넘겨 보여 줘요.">크로키</button>
-      </div>
-      <ul class="feat-list">
-        <li><b>키워드 고정</b>마음에 드는 키워드는 그대로 두고 나머지만 다시 뽑을 수 있어요.</li>
-        <li><b>주제 기록</b>다 그린 그림과 한 줄 메모가 달력에 차곡차곡 남아요.</li>
-        <li><b>크로키</b>내 레퍼런스 그림을 정해 둔 시간마다 한 장씩 넘겨 보여 줘요.</li>
-      </ul>
-    </div>
-    <figure class="feat-shot screen" data-screen="topic">
-      <img src="img/l_topic_roll.webp" width="1600" height="994" alt="주제 굴리기: 키워드를 뽑아 오늘 그릴 주제를 만들어요." loading="lazy">
-      <figcaption>주제 굴리기: 키워드를 뽑아 오늘 그릴 주제를 만들어요.</figcaption>
-    </figure>
+<section class="fs" id="topic" aria-labelledby="h-topic" data-since="0.9.60" style="--ar:1.426;--fw:900px">
+  <div class="fs-head">
+    <p class="eyebrow dark">오늘의 주제 · 크로키</p>
+    <h2 id="h-topic">뭘 그릴지<br>고민될 때</h2>
+    <p class="lead dark">키워드를 랜덤하게 뽑아서 그릴 주제를 만들어요. 마음에 드는 주제가 나오면 바로 타이머를 켜고 시작해요.</p>
   </div>
+
+  <figure class="film">
+    <video data-t="img/topic_flow_t.json?v=0975" width="1440" height="1010" muted loop playsinline preload="metadata" poster="img/topic_flow_poster.webp?v=0975"
+      aria-label="오늘의 주제. 주제를 굴리고 키워드를 고정해 다시 뽑은 뒤, 주제 기록 달력과 크로키 창을 봐요">
+      <source src="img/topic_flow.webm?v=0975" type="video/webm">
+      <source src="img/topic_flow.mp4?v=0975" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="roll"><span class="bar"><i></i></span><b>주제 굴리기</b><span>키워드를 뽑아 주제를 만들어요</span></button></li>
+    <li><button type="button" data-at="lock"><span class="bar"><i></i></span><b>키워드 고정</b><span>나머지만 다시 뽑아요</span></button></li>
+    <li><button type="button" data-at="log"><span class="bar"><i></i></span><b>주제 기록</b><span>그린 그림과 메모가 달력에</span></button></li>
+    <li><button type="button" data-at="croquis"><span class="bar"><i></i></span><b>크로키</b><span>정해 둔 시간마다 한 장씩</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>내 그림으로 크로키</b><span>그림 폴더나 레퍼런스 보드에서 가져와요.</span></li>
+    <li><b>주제별로 보기</b><span>같은 주제로 그린 그림을 모아 봐요.</span></li>
+    <li><b>한 장으로 저장</b><span>고른 그림을 이미지 한 장으로 만들어요.</span></li>
+  </ul>
 </section>
 
 <!-- ═════ 밤하늘: 아카이브 (흐름 영상 · 0.9.47 · 옆에 띄우기 0.9.48) ═════ -->
@@ -393,7 +403,7 @@
   </div>
 
   <figure class="film">
-    <video data-t="img/archive_flow_t.json?v=0960" width="1440" height="927" muted loop playsinline preload="metadata" poster="img/archive_flow_poster.webp?v=0960"
+    <video data-t="img/archive_flow_t.json?v=0960" width="1440" height="928" muted loop playsinline preload="metadata" poster="img/archive_flow_poster.webp?v=0960"
       aria-label="넨트래커 아카이브 창. 캐릭터 목록에서 헨냥이를 열고, 관계도와 소장함을 본 뒤 공유 링크를 만드는 화면을 열어요">
       <source src="img/archive_flow.webm?v=0960" type="video/webm">
       <source src="img/archive_flow.mp4?v=0960" type="video/mp4">
@@ -417,28 +427,34 @@
 </section>
 
 <!-- ═════ 밝음: 시나리오 라이터 (0.9.60 · 좌우 뒤집음) ═════ -->
-<section class="band band-light" id="writer" aria-labelledby="h-writer" data-since="0.9.60">
-  <div class="feat flip">
-    <div class="feat-text">
-      <p class="eyebrow dark">시나리오 라이터</p>
-      <h2 id="h-writer">대본과 콘티를<br>한 곳에서 써요</h2>
-      <p class="lead-p">대사와 지문을 쓰다가 컷 카드로 바꿔 그림을 붙여요. 쓰는 동안의 시간도 그 작품의 작업 시간으로 기록돼요.</p>
-      <div class="sw-btns" role="tablist" aria-label="시나리오 라이터 화면 고르기" data-switch="writer">
-        <button type="button" role="tab" aria-selected="true" data-src="img/l_writer_script.webp" data-cap="대본: 인물 이름과 대사, 지문을 줄마다 나눠 써요.">대본</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_writer_cuts.webp" data-cap="컷 카드: 같은 원고를 컷 카드로 바꿔 보고 그림을 붙여요.">컷 카드</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_writer_branch.webp" data-cap="분기 판: 장면 카드를 화살표로 이어 갈림길을 한눈에 봐요.">분기 판</button>
-      </div>
-      <ul class="feat-list">
-        <li><b>인물 자동 완성</b>초성만 입력해도 아카이브에 있는 인물이 떠요.</li>
-        <li><b>분기 판</b>장면 카드를 화살표로 이어 보고, 막힌 길이 없는지 확인해요.</li>
-        <li><b>내보내기</b>다 쓴 원고는 MD · PDF · TXT로 저장해요.</li>
-      </ul>
-    </div>
-    <figure class="feat-shot screen" data-screen="writer">
-      <img src="img/l_writer_script.webp" width="1600" height="994" alt="대본: 인물 이름과 대사, 지문을 줄마다 나눠 써요." loading="lazy">
-      <figcaption>대본: 인물 이름과 대사, 지문을 줄마다 나눠 써요.</figcaption>
-    </figure>
+<section class="fs" id="writer" aria-labelledby="h-writer" data-since="0.9.60" style="--ar:1.591">
+  <div class="fs-head">
+    <p class="eyebrow dark">시나리오 라이터</p>
+    <h2 id="h-writer">대본과 콘티를<br>한 곳에서 써요</h2>
+    <p class="lead dark">대사와 지문을 쓰다가 컷 카드로 바꿔 그림을 붙여요. 쓰는 동안의 시간도 그 작품의 작업 시간으로 기록돼요.</p>
   </div>
+
+  <figure class="film">
+    <video data-t="img/writer_flow_t.json?v=0975" width="1440" height="906" muted loop playsinline preload="metadata" poster="img/writer_flow_poster.webp?v=0975"
+      aria-label="시나리오 라이터. 대본에 대사를 쓰고, 같은 원고를 컷 카드로 보고, 분기 판에서 장면 카드를 옮겨요">
+      <source src="img/writer_flow.webm?v=0975" type="video/webm">
+      <source src="img/writer_flow.mp4?v=0975" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="script"><span class="bar"><i></i></span><b>대본</b><span>대사와 지문을 줄마다 나눠 써요</span></button></li>
+    <li><button type="button" data-at="cast"><span class="bar"><i></i></span><b>인물</b><span>초성만 입력해도 떠요</span></button></li>
+    <li><button type="button" data-at="cards"><span class="bar"><i></i></span><b>컷 카드</b><span>컷마다 그림을 붙여요</span></button></li>
+    <li><button type="button" data-at="branch"><span class="bar"><i></i></span><b>분기 판</b><span>장면을 화살표로 이어요</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>막힌 길 확인</b><span>끝까지 이어지지 않는 장면이 없는지 봐요.</span></li>
+    <li><b>내보내기</b><span>다 쓴 원고는 MD · PDF · TXT로 저장해요.</span></li>
+    <li><b>아카이브 인물</b><span>아카이브에 있는 인물을 불러와 써요.</span></li>
+  </ul>
 </section>
 
 <!-- ═════ 갈래: 이야기 놀이 (0.9.60) ═════ -->
@@ -448,28 +464,34 @@
 </section>
 
 <!-- ═════ 짙은 남회색: 역극 · TRPG (0.9.60) ═════ -->
-<section class="band band-slate" id="rp" aria-labelledby="h-rp" data-since="0.9.60">
-  <div class="feat">
-    <div class="feat-text">
-      <p class="eyebrow">역극 · TRPG</p>
-      <h2 id="h-rp">내 캐릭터로<br>이야기를 이어 가요</h2>
-      <p class="lead-p">캠핑장 이야기 칸에서 아카이브 캐릭터로 역극을 쓰거나, 주사위를 굴리며 TRPG를 즐겨요.</p>
-      <div class="sw-btns" role="tablist" aria-label="역극 · TRPG 화면 고르기" data-switch="rp">
-        <button type="button" role="tab" aria-selected="true" data-src="img/l_rp_write.webp" data-cap="역극: 말하는 인물을 바꿔 가며 대사와 지문을 이어 써요.">역극</button>
-        <button type="button" role="tab" aria-selected="false" data-src="img/l_rp_trpg.webp" data-cap="TRPG: 주사위를 굴리면 성공인지 실패인지 바로 알려 줘요.">TRPG</button>
-      </div>
-      <ul class="feat-list">
-        <li><b>인물 바꿔 쓰기</b>Alt+숫자로 말하는 인물을 바꿔 가며 대사와 지문을 써요.</li>
-        <li><b>주사위 판정</b>주사위를 굴리면 성공인지 실패인지 바로 알려 줘요.</li>
-        <li><b>기록으로 남기기</b>끝난 이야기는 아카이브에 기록으로 남겨 둘 수 있어요.</li>
-      </ul>
-      <p class="feat-chip">내가 만든 캐릭터로 직접 이야기를 써요</p>
-    </div>
-    <figure class="feat-shot screen" data-screen="rp">
-      <img src="img/l_rp_write.webp" width="1600" height="1017" alt="역극: 말하는 인물을 바꿔 가며 대사와 지문을 이어 써요." loading="lazy">
-      <figcaption>역극: 말하는 인물을 바꿔 가며 대사와 지문을 이어 써요.</figcaption>
-    </figure>
+<section class="fs night slate" id="rp" aria-labelledby="h-rp" data-since="0.9.60" style="--ar:1.353;--fw:960px">
+  <div class="fs-head">
+    <p class="eyebrow dark">역극 · TRPG</p>
+    <h2 id="h-rp">내 캐릭터로<br>이야기를 이어 가요</h2>
+    <p class="lead dark">아카이브 캐릭터로 역극을 쓰거나, 주사위를 굴리며 TRPG를 즐겨요.</p>
   </div>
+
+  <figure class="film">
+    <video data-t="img/rp69_flow_t.json" width="1440" height="1064" muted loop playsinline preload="metadata" poster="img/rp69_flow_poster.webp"
+      aria-label="역극 창. 헨냥이의 대사를 쓰고 빵귤로 바꿔 이어 쓴 뒤, TRPG에서 행동을 고르고 주사위를 굴려요">
+      <source src="img/rp69_flow.webm" type="video/webm">
+      <source src="img/rp69_flow.mp4" type="video/mp4">
+    </video>
+    <button class="film-pp" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+  </figure>
+
+  <ol class="steps" aria-label="영상 단계 · 누르면 그 장면으로">
+    <li><button type="button" data-at="write"><span class="bar"><i></i></span><b>역극</b><span>대사와 지문을 이어 써요</span></button></li>
+    <li><button type="button" data-at="who"><span class="bar"><i></i></span><b>인물 바꾸기</b><span>Alt+숫자로 말하는 사람을 바꿔요</span></button></li>
+    <li><button type="button" data-at="trpg"><span class="bar"><i></i></span><b>TRPG</b><span>장면을 읽고 할 일을 골라요</span></button></li>
+    <li><button type="button" data-at="dice"><span class="bar"><i></i></span><b>주사위</b><span>굴려서 성공인지 판정해요</span></button></li>
+  </ol>
+
+  <ul class="facts">
+    <li><b>기록으로 남기기</b><span>끝난 이야기는 아카이브에 남겨 둬요.</span></li>
+    <li><b>카드로 묻기</b><span>막히면 타로 한 장을 뽑아 다음을 정해요.</span></li>
+    <li><b>시나리오</b><span>준비된 시나리오로 혼자서도 바로 시작해요.</span></li>
+  </ul>
 </section>
 
 <!-- ═════ 갈래: 다마고치 ═════ -->
@@ -497,7 +519,7 @@
   </div>
 
   <figure class="film">
-    <video data-t="img/deskpet_flow_t.json" width="1440" height="853" muted loop playsinline preload="metadata" poster="img/deskpet_flow_poster.webp"
+    <video data-t="img/deskpet_flow_t.json" width="1440" height="854" muted loop playsinline preload="metadata" poster="img/deskpet_flow_poster.webp"
       aria-label="윈도우 바탕화면의 넨트래커 친구. 인사하고, 작업 창 위로 뛰어올라 매달리고, 누르면 놀라고, 쓰다듬으면 좋아해요">
       <source src="img/deskpet_flow.webm" type="video/webm">
       <source src="img/deskpet_flow.mp4" type="video/mp4">
@@ -528,7 +550,7 @@
   </div>
 
   <figure class="film">
-    <video data-t="img/maker_flow_t.json" width="1200" height="885" muted loop playsinline preload="metadata" poster="img/maker_flow_poster.webp"
+    <video data-t="img/maker_flow_t.json" width="1200" height="896" muted loop playsinline preload="metadata" poster="img/maker_flow_poster.webp"
       aria-label="넨트래커 새 친구 만들기 창. 그림 한 장 넣기를 고르고, 도트로 바뀐 그림을 확인하고, 이름을 적고, 말투를 골라 완성 단계까지 가요">
       <source src="img/maker_flow.webm" type="video/webm">
       <source src="img/maker_flow.mp4" type="video/mp4">
@@ -597,7 +619,7 @@
   </div>
 
   <figure class="film">
-    <video data-t="img/visit_flow_t.json" width="640" height="963" muted loop playsinline preload="metadata" poster="img/visit_flow_poster.webp"
+    <video data-t="img/visit_flow_t.json" width="640" height="1054" muted loop playsinline preload="metadata" poster="img/visit_flow_poster.webp"
       aria-label="넨트래커 이웃 놀러 가기 화면. 누나곰을 데리고 이웃의 캠핑장에 들어가 말을 걸고, 장작을 보태고, 손을 흔들어 인사해요">
       <source src="img/visit_flow.webm" type="video/webm">
       <source src="img/visit_flow.mp4" type="video/mp4">
@@ -691,6 +713,6 @@
 <script src="report_marks.js?v=b41c2ec2"></script>
 <script src="widgets.js?v=ad004795"></script>
 <script src="features.js?v=5d6f2b95"></script>
-<script src="page.js?v=47a626bb"></script>
+<script src="page.js?v=69c70e6b"></script>
 </body>
 </html>
