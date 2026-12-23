@@ -413,6 +413,9 @@
       .observe(document.querySelector(`[data-screen="${box.dataset.switch}"]`) || box);
   });
 
+  /* ── 기간이 있는 이벤트 글 = data-end 시각이 지나면 뺌 (올릴 때도 set_release.py가 같은 규칙으로 뺌) ── */
+  document.querySelectorAll("[data-end]").forEach((el) => { if (Date.now() > Date.parse(el.dataset.end)) el.remove(); });
+
   /* ── 버전 · 크기 · 받은 횟수 (GitHub 릴리스에서 바로 · 못 받으면 HTML에 적힌 값 그대로 · tools/landing/set_release.py가 릴리스마다 적어 둠) ── */
   (async () => {
     const API = "https://api.github.com/repos/henenillust-lab/Nentracker/releases";

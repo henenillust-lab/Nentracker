@@ -547,3 +547,39 @@ main, .foot { position: relative; z-index: 1; }
 #season2 .s2-two { margin-top: clamp(56px, 7vw, 96px); }
 #archive .steps b { white-space: nowrap; }
 #archive .steps b .new { margin-left: 4px; padding: 1px 5px 0; }
+/* 시즌 2 칸 안 · 지금 하는 이벤트 (홀리데이 0.9.77) — 밤색 칸 하나 · 끝나면 통째로 빠짐 */
+.ev-chip { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 7px 18px 7px 8px; border-radius: 999px; background: #33201a; color: #fff1de; font-size: 15.5px; font-weight: 650; text-decoration: none; transition: background .2s; }
+.ev-chip:hover { background: #46301f; }
+.ev-chip b, .ev-on b { padding: 3px 10px 2px; border-radius: 999px; background: #ffc46b; color: #2a1608; font-size: 13.5px; font-weight: 800; }
+.ev { max-width: 1280px; margin: clamp(56px, 7vw, 96px) auto 0; padding: 0 48px 48px; border-radius: 26px; background: #2a1a16; text-align: left; scroll-margin-top: 88px; overflow: hidden;
+  display: grid; grid-template-columns: 372px minmax(0, 1fr); column-gap: 64px; }
+.ev-on { display: flex; align-items: center; gap: 10px; margin: 0; color: #ffc46b; font-size: 15.5px; font-weight: 650; }
+.ev h3 { margin: 16px 0 0; font-size: clamp(28px, 2.9vw, 38px); font-weight: 780; letter-spacing: -.03em; line-height: 1.2; color: #fff6e8; }
+.ev-head > p:last-child { margin: 12px 0 0; color: #d9c3b1; font-size: 16.5px; line-height: 1.6; word-break: keep-all; text-wrap: pretty; }
+.fs .ev .film { grid-column: 1 / -1; width: auto; max-width: none; margin: 0 -48px 44px; border-radius: 0; background: #1b100d; box-shadow: none; }
+.fs .ev .film video { display: block; width: 100%; height: auto; border-radius: 0; }
+.fs .ev .film-pp { top: 14px; bottom: auto; }
+.ev-goods { grid-column: 1 / -1; list-style: none; margin: 44px 0 0; padding: 40px 0 0; border-top: 1px solid rgba(255, 236, 214, .14); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.ev-goods li { display: grid; justify-items: center; gap: 12px; }
+.ev-goods img { display: block; }
+.ev-goods span { color: #d9c3b1; font-size: 13.5px; white-space: nowrap; }
+.ev-list { list-style: none; margin: 0; padding: 0; align-self: end; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: 14px; }
+.ev-list li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; padding: 17px 0 16px; border-top: 1px solid rgba(255, 236, 214, .14); }
+.ev-list li:first-child { border-top: 0; }
+.ev-list li:last-child { padding-bottom: 0; }
+.ev-list b { font-size: 18px; font-weight: 750; color: #fff6e8; }
+.ev-list i { font-style: normal; font-size: 14.5px; font-weight: 650; color: #ffc46b; }
+.ev-list span { padding-left: 18px; color: #d9c3b1; font-size: 15.5px; word-break: keep-all; text-wrap: pretty; }
+@media (max-width: 1100px) { .ev { grid-template-columns: 1fr; row-gap: 32px; } .fs .ev .film { margin-bottom: 0; } .ev-goods { flex-wrap: wrap; justify-content: center; gap: 24px 32px; margin-top: 0; } }
+@media (max-width: 760px) {
+  .ev-chip { padding-top: 9px; padding-bottom: 9px; }
+  .ev { padding: 0 20px 26px; row-gap: 26px; }
+  .fs .ev .film { margin: 0 -20px; }
+  .ev-list { grid-template-columns: auto 1fr; column-gap: 10px; }
+  .ev-list li { row-gap: 4px; padding: 15px 0 14px; }
+  .ev-list li:first-child { padding-top: 0; }
+  .ev-list span { grid-column: 1 / -1; padding-left: 0; }
+  .ev-goods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 8px; padding-top: 28px; }
+  .ev-goods img { width: auto; height: auto; max-width: 92px; max-height: 88px; }
+  .ev-goods span { white-space: normal; text-align: center; line-height: 1.35; }
+}
